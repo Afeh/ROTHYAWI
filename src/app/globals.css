@@ -1,0 +1,264 @@
+@import "tailwindcss";
+
+@theme {
+  /* Brand palette (sampled from the supplied logo, Mission and Vision cards) */
+  --color-forest: #1e5e2e;
+  --color-sage: #82a672;
+  --color-deep: #1f3a14;
+  --color-cream: #f0ffd6;
+  --color-purple: #6b2a8c;
+  --color-gold: #e8b923;
+  --color-pink: #e8679c;
+  --color-paper: #fbfaf5;
+  --color-ink: #16210f;
+  /* Slightly darker purple for small text on light backgrounds (AA contrast) */
+  --color-purple-deep: #54206f;
+
+  --font-display: var(--font-playfair), Georgia, "Times New Roman", serif;
+  --font-sans: var(--font-poppins), ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+
+  --ease-brand: cubic-bezier(0.22, 1, 0.36, 1);
+
+  --breakpoint-xs: 30rem;
+}
+
+@layer base {
+  html {
+    -webkit-text-size-adjust: 100%;
+    text-size-adjust: 100%;
+  }
+
+  body {
+    background: var(--color-paper);
+    color: var(--color-ink);
+    font-family: var(--font-sans);
+    overflow-x: clip;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  /* Lenis */
+  html.lenis,
+  html.lenis body {
+    height: auto;
+  }
+  .lenis.lenis-smooth {
+    scroll-behavior: auto !important;
+  }
+  .lenis.lenis-stopped {
+    overflow: hidden;
+  }
+
+  ::selection {
+    background: var(--color-gold);
+    color: var(--color-ink);
+  }
+
+  :focus-visible {
+    outline: 3px solid var(--color-gold);
+    outline-offset: 3px;
+    border-radius: 4px;
+  }
+
+  button,
+  a,
+  input,
+  select,
+  textarea {
+    touch-action: manipulation;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    font-family: var(--font-display);
+    text-wrap: balance;
+  }
+
+  p {
+    text-wrap: pretty;
+  }
+}
+
+@layer utilities {
+  .font-display {
+    font-family: var(--font-display);
+  }
+  .font-sans {
+    font-family: var(--font-sans);
+  }
+  .preserve-3d {
+    transform-style: preserve-3d;
+  }
+  .backface-hidden {
+    backface-visibility: hidden;
+    -webkit-backface-visibility: hidden;
+  }
+  .rotate-y-180 {
+    transform: rotateY(180deg);
+  }
+  .perspective-1500 {
+    perspective: 1500px;
+  }
+  .text-gradient-gold {
+    background: linear-gradient(100deg, #f6d465 0%, var(--color-gold) 45%, #c9950f 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+  .glass {
+    background: color-mix(in srgb, var(--color-paper) 72%, transparent);
+    backdrop-filter: blur(16px) saturate(1.4);
+    -webkit-backdrop-filter: blur(16px) saturate(1.4);
+  }
+  .glass-dark {
+    background: color-mix(in srgb, #14280e 62%, transparent);
+    backdrop-filter: blur(16px) saturate(1.4);
+    -webkit-backdrop-filter: blur(16px) saturate(1.4);
+  }
+  .no-scrollbar {
+    scrollbar-width: none;
+    -ms-overflow-style: none;
+  }
+  .no-scrollbar::-webkit-scrollbar {
+    display: none;
+  }
+  .fluid-h1 {
+    font-size: clamp(2.5rem, 7vw, 6rem);
+    line-height: 0.98;
+  }
+  .fluid-h2 {
+    font-size: clamp(2rem, 4.6vw, 3.75rem);
+    line-height: 1.05;
+  }
+  .fluid-h3 {
+    font-size: clamp(1.35rem, 2.4vw, 2rem);
+    line-height: 1.15;
+  }
+  .section-pad {
+    padding-block: clamp(4.5rem, 9vw, 8rem);
+  }
+  .container-x {
+    width: 100%;
+    max-width: 80rem;
+    margin-inline: auto;
+    padding-inline: clamp(1.125rem, 4vw, 2.5rem);
+  }
+}
+
+/* ── Keyframes for ambient loops ─────────────────────────────────────────── */
+
+@keyframes pulse-glow {
+  0%,
+  100% {
+    box-shadow: 0 0 0 0 rgba(232, 185, 35, 0.55), 0 8px 24px -8px rgba(232, 185, 35, 0.6);
+  }
+  50% {
+    box-shadow: 0 0 0 9px rgba(232, 185, 35, 0), 0 8px 24px -8px rgba(232, 185, 35, 0.6);
+  }
+}
+.animate-pulse-glow {
+  animation: pulse-glow 2.8s ease-in-out infinite;
+}
+
+@keyframes float-y {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-14px);
+  }
+}
+.animate-float {
+  animation: float-y 6s ease-in-out infinite;
+}
+
+@keyframes spin-slow {
+  to {
+    transform: rotate(360deg);
+  }
+}
+.animate-spin-slow {
+  animation: spin-slow 70s linear infinite;
+}
+
+@keyframes shimmer {
+  0% {
+    transform: translateX(-120%) skewX(-18deg);
+  }
+  100% {
+    transform: translateX(240%) skewX(-18deg);
+  }
+}
+.animate-shimmer {
+  animation: shimmer 2.8s var(--ease-brand) infinite;
+}
+
+@keyframes shake-x {
+  0%,
+  100% {
+    transform: translateX(0);
+  }
+  20% {
+    transform: translateX(-5px);
+  }
+  40% {
+    transform: translateX(5px);
+  }
+  60% {
+    transform: translateX(-3px);
+  }
+  80% {
+    transform: translateX(3px);
+  }
+}
+.animate-shake {
+  animation: shake-x 0.36s ease-in-out;
+}
+
+@keyframes blink-caret {
+  0%,
+  49% {
+    opacity: 1;
+  }
+  50%,
+  100% {
+    opacity: 0;
+  }
+}
+.animate-caret {
+  animation: blink-caret 0.8s step-end infinite;
+}
+
+@keyframes dashed-flow {
+  to {
+    stroke-dashoffset: -24;
+  }
+}
+
+/* Pause ambient CSS loops when the tab is hidden */
+.is-tab-hidden .animate-pulse-glow,
+.is-tab-hidden .animate-float,
+.is-tab-hidden .animate-spin-slow,
+.is-tab-hidden .animate-shimmer {
+  animation-play-state: paused;
+}
+
+/* ── Reduced motion ──────────────────────────────────────────────────────── */
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+  .animate-spin-slow {
+    animation: none !important;
+  }
+}
+
