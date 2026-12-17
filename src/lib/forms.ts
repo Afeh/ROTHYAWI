@@ -29,32 +29,38 @@ export async function fireConfetti() {
   try {
     const mod = await import("canvas-confetti");
     const confetti = mod.default;
-    const colors = ["#E8B923", "#1E5E2E", "#6B2A8C", "#F0FFD6", "#E8679C"];
-    confetti({
-      particleCount: 90,
-      spread: 75,
-      origin: { y: 0.68 },
+    const colors = ["#1F5A36", "#A9BCA0", "#B8963E", "#FFFFFF"];
+    const common = {
       colors,
+      ticks: 160,
+      gravity: 0.85,
+      decay: 0.92,
+      startVelocity: 24,
+      scalar: 0.85,
       disableForReducedMotion: true,
+    };
+    confetti({
+      ...common,
+      particleCount: 45,
+      spread: 70,
+      origin: { y: 0.68 },
     });
     window.setTimeout(() => {
       confetti({
-        particleCount: 45,
+        ...common,
+        particleCount: 22,
         angle: 60,
-        spread: 60,
+        spread: 55,
         origin: { x: 0.15, y: 0.75 },
-        colors,
-        disableForReducedMotion: true,
       });
       confetti({
-        particleCount: 45,
+        ...common,
+        particleCount: 22,
         angle: 120,
-        spread: 60,
+        spread: 55,
         origin: { x: 0.85, y: 0.75 },
-        colors,
-        disableForReducedMotion: true,
       });
-    }, 180);
+    }, 220);
   } catch {
     /* confetti is optional */
   }

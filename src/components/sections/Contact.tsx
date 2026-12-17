@@ -94,7 +94,7 @@ export function Contact() {
     <section id="contact" className="relative scroll-mt-24 overflow-hidden bg-paper py-20 text-ink sm:py-24">
       <div
         className="pointer-events-none absolute -left-32 bottom-0 h-96 w-96 rounded-full opacity-20 blur-3xl"
-        style={{ background: "radial-gradient(circle, #82A672, transparent 70%)" }}
+        style={{ background: "radial-gradient(circle, #A9BCA0, transparent 70%)" }}
         aria-hidden="true"
       />
       <div className="container-x relative">
@@ -201,7 +201,7 @@ export function Contact() {
                     <button
                       type="submit"
                       disabled={isSubmitting}
-                      className="inline-flex items-center justify-center gap-2 rounded-full bg-gold px-7 py-3.5 text-[0.95rem] font-semibold text-ink shadow-[0_10px_30px_-10px_rgba(232,185,35,0.75)] transition hover:bg-[#f2c63f] active:scale-[0.97] disabled:opacity-60"
+                      className="inline-flex items-center justify-center gap-2 rounded-full bg-forest px-7 py-3.5 text-[0.95rem] font-semibold text-white transition hover:bg-deep active:scale-[0.97] disabled:opacity-60"
                     >
                       {isSubmitting ? <Loader2 className="h-4 w-4 animate-spin" aria-hidden="true" /> : <Send className="h-4 w-4" aria-hidden="true" />}
                       {isSubmitting ? "Sending…" : site.contactSection.button}
@@ -241,7 +241,7 @@ export function Contact() {
             {/* Instagram */}
             <div className="rounded-[1.5rem] border border-ink/10 bg-white p-5 shadow-[0_24px_50px_-45px_rgba(22,33,15,0.6)] sm:p-6">
               <div className="flex items-start gap-4">
-                <span className="grid h-11 w-11 shrink-0 place-items-center rounded-2xl bg-purple/10 text-purple-deep">
+                <span className="grid h-11 w-11 shrink-0 place-items-center rounded-2xl bg-forest/10 text-forest">
                   <Instagram className="h-5 w-5" aria-hidden="true" />
                 </span>
                 <div className="min-w-0 flex-1">
@@ -262,22 +262,33 @@ export function Contact() {
             <DetailCard
               icon={<Facebook className="h-5 w-5" aria-hidden="true" />}
               label="Facebook"
-              tone="forest"
             >
               <Placeholder>[PLACEHOLDER: Facebook page link]</Placeholder>
             </DetailCard>
 
             {/* Address */}
-            <DetailCard icon={<MapPin className="h-5 w-5" aria-hidden="true" />} label="Address" tone="forest">
-              <Placeholder>[PLACEHOLDER: physical address]</Placeholder>
+            <DetailCard icon={<MapPin className="h-5 w-5" aria-hidden="true" />} label="Address">
+              <p className="font-medium leading-relaxed text-ink">{site.contact.address}</p>
             </DetailCard>
 
             <div className="grid gap-4 xs:grid-cols-2">
-              <DetailCard icon={<Phone className="h-5 w-5" aria-hidden="true" />} label="Phone" tone="forest">
-                <Placeholder>[PLACEHOLDER: phone number]</Placeholder>
+              <DetailCard icon={<Phone className="h-5 w-5" aria-hidden="true" />} label="Phone">
+                <a
+                  href={`tel:${site.contact.phone.replace(/[^+\d]/g, "")}`}
+                  className="font-medium text-ink underline-offset-4 hover:text-forest hover:underline"
+                >
+                  {site.contact.phone}
+                </a>
               </DetailCard>
-              <DetailCard icon={<MessageCircle className="h-5 w-5" aria-hidden="true" />} label="WhatsApp" tone="forest">
-                <Placeholder>[PLACEHOLDER: WhatsApp number]</Placeholder>
+              <DetailCard icon={<MessageCircle className="h-5 w-5" aria-hidden="true" />} label="WhatsApp">
+                <a
+                  href={`https://wa.me/${site.contact.whatsapp.replace(/\D/g, "")}`}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="font-medium text-ink underline-offset-4 hover:text-forest hover:underline"
+                >
+                  {site.contact.whatsapp}
+                </a>
               </DetailCard>
             </div>
           </div>
@@ -327,22 +338,16 @@ function CopyButton({ copied, onClick, label }: { copied: boolean; onClick: () =
 function DetailCard({
   icon,
   label,
-  tone,
   children,
 }: {
   icon: React.ReactNode;
   label: string;
-  tone: "forest" | "purple";
   children: React.ReactNode;
 }) {
   return (
     <div className="rounded-[1.5rem] border border-ink/10 bg-white p-5 shadow-[0_24px_50px_-45px_rgba(22,33,15,0.6)]">
       <div className="flex items-start gap-4">
-        <span
-          className={`grid h-11 w-11 shrink-0 place-items-center rounded-2xl ${
-            tone === "forest" ? "bg-forest/10 text-forest" : "bg-purple/10 text-purple-deep"
-          }`}
-        >
+        <span className="grid h-11 w-11 shrink-0 place-items-center rounded-2xl bg-forest/10 text-forest">
           {icon}
         </span>
         <div className="min-w-0 flex-1">

@@ -1,18 +1,19 @@
 @import "tailwindcss";
 
 @theme {
-  /* Brand palette (sampled from the supplied logo, Mission and Vision cards) */
-  --color-forest: #1e5e2e;
-  --color-sage: #82a672;
-  --color-deep: #1f3a14;
-  --color-cream: #f0ffd6;
-  --color-purple: #6b2a8c;
-  --color-gold: #e8b923;
-  --color-pink: #e8679c;
-  --color-paper: #fbfaf5;
+  /* Calm white, green and gold palette (muted, no purple or pink) */
+  --color-white: #ffffff;
+  --color-paper: #f8f8f3;
+  --color-mist: #e8eee4;
+  --color-sage: #a9bca0;
+  --color-forest: #1f5a36;
+  --color-deep: #123422;
+  --color-deep-green: #123422;
+  --color-gold: #b8963e;
+  --color-gold-soft: #e9ddb8;
   --color-ink: #16210f;
-  /* Slightly darker purple for small text on light backgrounds (AA contrast) */
-  --color-purple-deep: #54206f;
+  /* Legacy alias kept so dark sections keep using white text tokens */
+  --color-cream: #ffffff;
 
   --font-display: var(--font-playfair), Georgia, "Times New Roman", serif;
   --font-sans: var(--font-poppins), ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
@@ -50,7 +51,7 @@
   }
 
   ::selection {
-    background: var(--color-gold);
+    background: var(--color-gold-soft);
     color: var(--color-ink);
   }
 
@@ -102,7 +103,7 @@
     perspective: 1500px;
   }
   .text-gradient-gold {
-    background: linear-gradient(100deg, #f6d465 0%, var(--color-gold) 45%, #c9950f 100%);
+    background: linear-gradient(100deg, #d9c07a 0%, var(--color-gold) 45%, #a17f32 100%);
     -webkit-background-clip: text;
     background-clip: text;
     color: transparent;
@@ -113,7 +114,7 @@
     -webkit-backdrop-filter: blur(16px) saturate(1.4);
   }
   .glass-dark {
-    background: color-mix(in srgb, #14280e 62%, transparent);
+    background: color-mix(in srgb, #123422 62%, transparent);
     backdrop-filter: blur(16px) saturate(1.4);
     -webkit-backdrop-filter: blur(16px) saturate(1.4);
   }
@@ -148,19 +149,6 @@
 }
 
 /* ── Keyframes for ambient loops ─────────────────────────────────────────── */
-
-@keyframes pulse-glow {
-  0%,
-  100% {
-    box-shadow: 0 0 0 0 rgba(232, 185, 35, 0.55), 0 8px 24px -8px rgba(232, 185, 35, 0.6);
-  }
-  50% {
-    box-shadow: 0 0 0 9px rgba(232, 185, 35, 0), 0 8px 24px -8px rgba(232, 185, 35, 0.6);
-  }
-}
-.animate-pulse-glow {
-  animation: pulse-glow 2.8s ease-in-out infinite;
-}
 
 @keyframes float-y {
   0%,
@@ -239,7 +227,6 @@
 }
 
 /* Pause ambient CSS loops when the tab is hidden */
-.is-tab-hidden .animate-pulse-glow,
 .is-tab-hidden .animate-float,
 .is-tab-hidden .animate-spin-slow,
 .is-tab-hidden .animate-shimmer {

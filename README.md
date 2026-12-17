@@ -1,7 +1,7 @@
 # ROTHYAWI — Landing Page
 
 Single-page marketing site for **ROTHYAWI** (Reach Out to the Helpless Youth and Women Initiative),
-convened by The Stella Adebodé Initiative.
+convened by The Stella Odebode Initiative.
 
 Built with **Next.js 16 (App Router) + TypeScript + Tailwind CSS v4**, with **Framer Motion**,
 **GSAP** (installed, reserved for heavier scroll scenes), **Lenis** smooth scrolling, **React Hook Form + Zod**,
@@ -108,14 +108,17 @@ message. Personal data is only used to send the email; nothing is stored.
 
 ## Accessibility & reduced motion
 
+- Calm white, green and gold palette (no purple or pink); gold is used only as a small accent.
+  The logo image is not recoloured — it sits on a white plate wherever it is over green.
 - Semantic landmarks (`header`, `nav`, `main`, `section`, `footer`), one `<h1>`, skip link,
   visible gold focus rings, labelled fields with error associations.
+- The native system cursor is always visible; there is no custom cursor or trail.
 - Dialogs (video, focus-area details, donation, mobile menu) trap focus, close on **Esc** and
   click-outside, lock page scroll, and return focus to the trigger.
 - Flip cards are real toggle buttons (`aria-pressed`); hidden faces are `inert` +
   `aria-hidden`, so screen readers only read the visible side.
 - **`prefers-reduced-motion`**: Lenis smooth scroll, intro, particles, marquee loop, tilt,
-  cursor follower, sparkle trail, parallax, brush stroke and counter animation are all disabled.
+  parallax, brush stroke and counter animation are all disabled.
   Framer Motion is also wrapped in `<MotionConfig reducedMotion="user">`. To check: enable
   “Reduce motion” in your OS (or DevTools → Rendering → Emulate CSS `prefers-reduced-motion`)
   and reload.
@@ -128,8 +131,9 @@ message. Personal data is only used to send the email; nothing is stored.
 - `next/image` with AVIF/WebP, priority logo, font `display: swap` via `next/font`.
 - Metadata, Open Graph, Twitter card, `lang="en-NG"`, JSON-LD `NGO` schema,
   `sitemap.xml`, `robots.txt`, `manifest.webmanifest`, favicons and 1200×630 OG image.
-- Set `NEXT_PUBLIC_SITE_URL` to the real domain before launch so canonical / sitemap / OG URLs
-  are correct.
+- Canonical, Open Graph, Twitter, sitemap, robots and JSON-LD URLs all use
+  `NEXT_PUBLIC_SITE_URL` (defaults to `https://rothyawi-phi.vercel.app`). Set it to the real
+  domain before launch.
 
 ### Lighthouse report
 
@@ -168,7 +172,7 @@ src/
   app/            layout.tsx, page.tsx, globals.css, api/contact/route.ts,
                   sitemap.ts, robots.ts, manifest.ts, icon.png
   components/
-    layout/       Navbar, MobileMenu, Footer, ScrollProgress, CursorFollower, Intro, BackToTop
+    layout/       Navbar, MobileMenu, Footer, ScrollProgress, Intro, BackToTop
     sections/     Hero, Marquee, About, MissionVision, Focus, Impact, Videos, Programs,
                   Scholarship, GetInvolved, Contact
     ui/           Button, MagneticButton, RevealText, Counter, FlipCard, VideoCard, Modal,

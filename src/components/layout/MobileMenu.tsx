@@ -76,22 +76,24 @@ export function MobileMenu({ open, onClose, active }: Props) {
           role="dialog"
           aria-modal="true"
           aria-label="Main menu"
-          className="fixed inset-0 z-[90] flex flex-col overflow-y-auto bg-gradient-to-br from-forest via-deep to-[#12240c] text-cream lg:hidden"
+          className="fixed inset-0 z-[90] flex flex-col overflow-y-auto bg-gradient-to-br from-forest via-deep to-deep text-cream lg:hidden"
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
           exit={{ opacity: 0 }}
           transition={{ duration: 0.3, ease: EASE }}
         >
-          {/* Ambient gold sun */}
+          {/* Faint gold sun */}
           <div
-            className="pointer-events-none absolute -right-24 -top-24 h-80 w-80 rounded-full opacity-30"
-            style={{ background: "radial-gradient(circle, rgba(232,185,35,0.9), transparent 65%)" }}
+            className="pointer-events-none absolute -right-24 -top-24 h-80 w-80 rounded-full opacity-25"
+            style={{ background: "radial-gradient(circle, rgba(184,150,62,0.35), transparent 65%)" }}
             aria-hidden="true"
           />
 
           <div className="container-x relative flex items-center justify-between py-4">
             <div className="flex items-center gap-2.5">
-              <Image src={site.logoWebp} alt={site.logoAlt} width={44} height={53} className="h-11 w-auto" />
+              <span className="rounded-xl bg-white p-1 shadow-sm ring-1 ring-gold/30">
+                <Image src={site.logoWebp} alt={site.logoAlt} width={44} height={53} className="h-10 w-auto" />
+              </span>
               <span className="font-display text-xl tracking-wide">ROTHYAWI</span>
             </div>
             <button
@@ -149,7 +151,7 @@ export function MobileMenu({ open, onClose, active }: Props) {
                   emit("rothyawi:tab", { id: "donate" });
                   go("get-involved");
                 }}
-                className="inline-flex items-center rounded-full bg-gold px-6 py-3 text-sm font-semibold text-ink shadow-[0_10px_28px_-10px_rgba(232,185,35,0.8)]"
+                className="inline-flex items-center rounded-full bg-white px-6 py-3 text-sm font-semibold text-forest shadow-[0_10px_28px_-14px_rgba(0,0,0,0.4)] transition hover:bg-gold-soft"
               >
                 Donate
               </a>

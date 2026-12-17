@@ -15,8 +15,8 @@ export function Placeholder({
       className={cn(
         "inline-block rounded-md border border-dashed px-2 py-0.5 align-baseline text-[0.9em] font-medium",
         tone === "light"
-          ? "border-gold/80 bg-gold/15 text-[#6b5200]"
-          : "border-gold/70 bg-gold/15 text-gold",
+          ? "border-gold/70 bg-gold-soft/60 text-[#5a4510]"
+          : "border-gold/60 bg-gold/15 text-gold",
         className
       )}
     >

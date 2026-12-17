@@ -93,7 +93,7 @@ export function Intro() {
                   cy="50"
                   r="47"
                   fill="none"
-                  stroke="#E8B923"
+                  stroke="#B8963E"
                   strokeWidth="1.6"
                   strokeLinecap="round"
                   initial={{ pathLength: 0, opacity: 0.9 }}
@@ -106,14 +106,16 @@ export function Intro() {
                 animate={{ opacity: 1, scale: 1 }}
                 transition={{ duration: 0.6, ease: EASE }}
               >
-                <Image
-                  src={site.logoWebp}
-                  alt=""
-                  width={128}
-                  height={154}
-                  priority
-                  className="h-24 w-auto object-contain sm:h-28"
-                />
+                <span className="rounded-2xl bg-white p-3 ring-1 ring-gold/30">
+                  <Image
+                    src={site.logoWebp}
+                    alt=""
+                    width={128}
+                    height={154}
+                    priority
+                    className="h-20 w-auto object-contain sm:h-24"
+                  />
+                </span>
               </motion.div>
             </div>
 

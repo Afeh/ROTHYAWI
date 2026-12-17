@@ -36,7 +36,7 @@ export interface FocusArea {
   id: string;
   title: string;
   description: string;
-  /** Longer text shown in the expanded modal. Placeholder until supplied. */
+  /** Longer paragraph shown in the expanded modal. */
   details: string;
   icon: "graduation" | "tools" | "megaphone" | "coins" | "home" | "sprout";
 }
@@ -53,11 +53,11 @@ export interface ProgramCard {
 export const site = {
   name: "ROTHYAWI",
   fullName: "Reach Out to the Helpless Youth and Women Initiative",
-  convener: "The Stella Adebodé Initiative",
+  convener: "The Stella Odebode Initiative",
   tagline: "…Empower, Support, Transform",
   description:
     "ROTHYAWI empowers helpless youths and women in Nigeria through education, skills acquisition, advocacy and economic empowerment. Empower, Support, Transform.",
-  url: process.env.NEXT_PUBLIC_SITE_URL || "https://rothyawi.example",
+  url: (process.env.NEXT_PUBLIC_SITE_URL || "https://rothyawi-phi.vercel.app").replace(/\/$/, ""),
   logo: "/assets/logo.png",
   logoWebp: "/assets/logo.webp",
   logoAlt: "ROTHYAWI logo: a woman, girl and boy above an open hand",
@@ -67,11 +67,11 @@ export const site = {
     email: "rothyawi@gmail.com",
     instagramHandle: "@rothyawi",
     instagramUrl: "https://instagram.com/rothyawi",
-    // Unknown details — show as styled placeholders and list in PLACEHOLDERS.md
+    // Facebook URL is still unknown — shown as a styled placeholder in PLACEHOLDERS.md
     facebookUrl: null as string | null,
-    address: null as string | null,
-    phone: null as string | null,
-    whatsapp: null as string | null,
+    address: "No 71, Tola-Adeniyi Bus Stop, Oke Agbara, Bodija-Ashi Road, Ibadan, Oyo State, Nigeria",
+    phone: "+234 803 489 1880",
+    whatsapp: "+234 803 489 1880",
   },
 
   nav: [
@@ -109,7 +109,7 @@ export const site = {
   about: {
     heading: "Who we are",
     paragraphs: [
-      "The Stella Adebodé Initiative, convener of the Reach Out to the Helpless Youth and Women Initiative, is a non-governmental organisation in Nigeria with a mission to provide a network resource centre that promotes youth programmes to engage in educational and vocational acquisition.",
+      "The Stella Odebode Initiative, convener of the Reach Out to the Helpless Youth and Women Initiative, is a non-governmental organisation in Nigeria with a mission to provide a network resource centre that promotes youth programmes to engage in educational and vocational acquisition.",
       "The initiative also looks out for the family, as it aims to strengthen the family as a social institution. It also renders assistance to indigent but brilliant students by offering scholarships and awards.",
       "The Reach Out to the Helpless Youth and Women Initiative is born out of the desire to have a society that thrives on excellence.",
     ],
@@ -135,50 +135,60 @@ export const site = {
   },
 
   focus: {
-    heading: "Focus Areas",
-    intro: "Where we put our energy — taken directly from our mission.",
+    heading: "Six ways we reach out",
+    intro:
+      "Every youth and every woman deserves a real chance to stand on their own. Here is where we put our energy.",
+    closing: {
+      line: "Empower. Support. Transform.",
+      cta: "Get involved",
+    },
     areas: [
       {
         id: "education",
         title: "Education",
-        description: "Scholarships and awards for indigent but brilliant students.",
-        details: "[PLACEHOLDER: programme details]",
+        description: "Scholarships and awards for brilliant students who lack the means.",
+        details:
+          "Talent does not wait for money. ROTHYAWI supports indigent but brilliant students through scholarships and awards, so that lack of means never decides how far a bright mind can go.",
         icon: "graduation",
       },
       {
         id: "skills-acquisition",
         title: "Skills Acquisition",
-        description:
-          "Vocational and educational programmes for youth through a network resource centre.",
-        details: "[PLACEHOLDER: programme details]",
+        description: "Practical learning that prepares young people for life and work.",
+        details:
+          "Through our network resource centre, we promote youth programmes that open doors to educational and vocational learning. The aim is simple: young people leave with skills they can use.",
         icon: "tools",
       },
       {
         id: "advocacy",
         title: "Advocacy",
-        description: "Standing up for helpless youths and women.",
-        details: "[PLACEHOLDER: programme details]",
+        description: "A voice for youths and women who are too often unheard.",
+        details:
+          "Many helpless youths and women have no one speaking for them. We stand with them, raising their concerns and working to make society more protective and inclusive.",
         icon: "megaphone",
       },
       {
         id: "economic-empowerment",
         title: "Economic Empowerment",
-        description: "Pathways to self-reliance.",
-        details: "[PLACEHOLDER: programme details]",
+        description: "Pathways from dependence to self-reliance.",
+        details:
+          "Lasting change means being able to provide for yourself and your family. Our economic empowerment programmes are built to help youths and women move towards independence and sustainable livelihoods.",
         icon: "coins",
       },
       {
         id: "family-strengthening",
         title: "Family Strengthening",
-        description: "Strengthening the family as a social institution.",
-        details: "[PLACEHOLDER: programme details]",
+        description: "Stronger families make a stronger society.",
+        details:
+          "The family is the first place hope is built. We look out for families and work to strengthen the family as a social institution, because community starts at home.",
         icon: "home",
       },
       {
         id: "restoration-of-hope",
-        title: "Restoration of Hope & Social Inclusion",
-        description: "Sustainable pathways in society.",
-        details: "[PLACEHOLDER: programme details]",
+        title: "Restoration of Hope and Social Inclusion",
+        description: "Hope restored, and a place for everyone.",
+        details:
+          "For someone who has been left behind, hope is where everything begins. We work to restore it, build skills, and create sustainable pathways so that no youth or woman is left outside society.",
         icon: "sprout",
       },
     ] satisfies FocusArea[],
@@ -339,7 +349,7 @@ export const site = {
     tagline: "…Empower, Support, Transform",
     quickLinksTitle: "Explore",
     contactTitle: "Reach us",
-    credit: "A Stella Adebodé Initiative project",
+    credit: "A Stella Odebode Initiative project",
   },
 
   forms: {

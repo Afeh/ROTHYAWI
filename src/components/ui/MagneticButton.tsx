@@ -13,7 +13,7 @@ interface Props {
 }
 
 /** Wraps a CTA and pulls it gently toward the pointer (desktop, fine pointer only). */
-export function MagneticButton({ children, className, strength = 14 }: Props) {
+export function MagneticButton({ children, className, strength = 6 }: Props) {
   const ref = useRef<HTMLSpanElement>(null);
   const fine = useFinePointer();
   const reduced = useReducedMotion();

@@ -175,7 +175,7 @@ export function Programs() {
                 <span className="text-xs font-medium uppercase tracking-[0.18em]">
                   <PlaceholderText text="[PLACEHOLDER: photo]" />
                 </span>
-                <span className="absolute right-3 top-3 rounded-full bg-paper/90 px-3 py-1 text-[0.68rem] font-semibold uppercase tracking-[0.14em] text-purple-deep ring-1 ring-purple/20">
+                <span className="absolute right-3 top-3 rounded-full bg-white/95 px-3 py-1 text-[0.68rem] font-semibold uppercase tracking-[0.14em] text-forest ring-1 ring-forest/20">
                   <PlaceholderText text={card.tag} />
                 </span>
               </div>

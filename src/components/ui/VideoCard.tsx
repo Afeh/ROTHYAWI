@@ -25,12 +25,11 @@ export function VideoCard({
       viewport={{ once: true, amount: 0.25 }}
       transition={{ duration: 0.7, ease: [0.22, 1, 0.36, 1], delay: index * 0.12 }}
       whileHover={{ y: -6 }}
-      className="group relative overflow-hidden rounded-[1.75rem] border border-cream/15 bg-[#17250f]/60 shadow-[0_30px_60px_-30px_rgba(0,0,0,0.7)] backdrop-blur-sm"
+      className="group relative overflow-hidden rounded-[1.75rem] border border-cream/15 bg-deep/60 shadow-[0_30px_60px_-30px_rgba(0,0,0,0.55)] backdrop-blur-sm"
     >
       <button
         type="button"
         onClick={onPlay}
-        data-cursor="play"
         aria-label={`Play video: ${item.title}`}
         className="relative block aspect-video w-full overflow-hidden text-left"
       >
@@ -49,23 +48,25 @@ export function VideoCard({
               className="absolute inset-0 block"
               style={{
                 background:
-                  "radial-gradient(circle at 30% 25%, rgba(232,185,35,0.35), transparent 45%), linear-gradient(135deg, #245c33 0%, #1f3a14 55%, #3d1b52 100%)",
+                  "radial-gradient(circle at 30% 25%, rgba(184,150,62,0.2), transparent 45%), linear-gradient(135deg, #1f5a36 0%, #123422 100%)",
               }}
             />
             <span
               className="absolute inset-0 block opacity-20"
               style={{
                 backgroundImage:
-                  "repeating-linear-gradient(45deg, transparent 0 16px, rgba(240,255,214,0.35) 16px 17px)",
+                  "repeating-linear-gradient(45deg, transparent 0 16px, rgba(255,255,255,0.3) 16px 17px)",
               }}
             />
-            <Image
-              src={site.logoWebp}
-              alt=""
-              width={110}
-              height={132}
-              className="absolute right-4 top-4 h-16 w-auto opacity-60 sm:h-20"
-            />
+            <span className="absolute right-4 top-4 rounded-xl bg-white/90 p-1.5 ring-1 ring-gold/30">
+              <Image
+                src={site.logoWebp}
+                alt=""
+                width={110}
+                height={132}
+                className="h-12 w-auto sm:h-16"
+              />
+            </span>
             <span className="absolute inset-x-0 bottom-0 flex items-center gap-2 p-5 text-sm text-cream/80">
               <Video className="h-4 w-4 text-gold" aria-hidden="true" />
               <PlaceholderText text="[PLACEHOLDER: video thumbnail]" tone="dark" />

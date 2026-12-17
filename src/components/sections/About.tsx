@@ -12,7 +12,7 @@ export function About() {
       {/* Soft sage wash behind the section */}
       <div
         className="pointer-events-none absolute -left-40 top-24 h-[26rem] w-[26rem] rounded-full opacity-25 blur-3xl"
-        style={{ background: "radial-gradient(circle, #82A672, transparent 70%)" }}
+        style={{ background: "radial-gradient(circle, #A9BCA0, transparent 70%)" }}
         aria-hidden="true"
       />
       <div className="container-x relative grid gap-12 pb-6 lg:grid-cols-[minmax(0,0.85fr)_minmax(0,1.15fr)] lg:gap-16">
@@ -161,7 +161,7 @@ function HandLeafArt() {
       />
       <motion.path
         d="M106 122 C104 110 108 98 118 92"
-        stroke="#E8B923"
+        stroke="#B8963E"
         strokeWidth="3"
         {...draw(0.7)}
       />
@@ -172,33 +172,33 @@ function HandLeafArt() {
       />
       <motion.path
         d="M176 48 C156 50 136 40 128 20 C150 16 170 26 176 48 Z"
-        fill="#82A672"
-        fillOpacity="0.35"
+        fill="#A9BCA0"
+        fillOpacity="0.45"
         {...draw(0.85)}
       />
       <motion.path
         d="M176 48 C196 46 214 34 222 14 C200 12 182 24 176 48 Z"
-        fill="#1E5E2E"
+        fill="#1F5A36"
         fillOpacity="0.16"
         {...draw(1.0)}
       />
       <motion.path
         d="M174 80 C188 74 204 76 216 86 C200 94 184 92 174 80 Z"
-        fill="#E8B923"
-        fillOpacity="0.35"
-        stroke="#E8B923"
+        fill="#B8963E"
+        fillOpacity="0.3"
+        stroke="#B8963E"
         {...draw(1.15)}
       />
       {/* Sparkle */}
       <motion.path
         d="M300 42 l0 18 M291 51 l18 0"
-        stroke="#E8B923"
+        stroke="#B8963E"
         strokeWidth="3"
         {...draw(1.3)}
       />
       <motion.path
         d="M268 158 l0 12 M262 164 l12 0"
-        stroke="#E8B923"
+        stroke="#B8963E"
         strokeWidth="2.4"
         {...draw(1.45)}
       />

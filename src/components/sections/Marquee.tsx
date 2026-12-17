@@ -5,7 +5,7 @@ import { useReducedMotion } from "framer-motion";
 import { site } from "@/content/site";
 import { useMounted } from "@/lib/hooks";
 
-/** Infinite purple ticker. Pauses on hover; reverses with scroll direction. */
+/** Infinite deep-green ticker. Pauses on hover; reverses with scroll direction. */
 export function Marquee() {
   const reducedMotion = !!useReducedMotion();
   const mounted = useMounted();
@@ -79,7 +79,7 @@ export function Marquee() {
 
   if (reduced) {
     return (
-      <section aria-label="What we stand for" className="relative z-10 rounded-t-[2rem] bg-purple text-cream sm:rounded-t-[2.5rem]">
+      <section aria-label="What we stand for" className="relative z-10 rounded-t-[2rem] bg-deep text-cream sm:rounded-t-[2.5rem]">
         <div className="container-x flex flex-wrap justify-center gap-x-6 gap-y-1 py-5 text-center">
           {site.marquee.map((word) => (
             <span key={word} className="font-display text-lg italic">
@@ -94,7 +94,7 @@ export function Marquee() {
   return (
     <section
       aria-label="What we stand for"
-      className="relative z-10 -mt-6 overflow-hidden rounded-t-[2rem] border-y border-gold/25 bg-purple text-cream shadow-[0_-18px_50px_-24px_rgba(22,33,15,0.55)] sm:rounded-t-[2.5rem]"
+      className="relative z-10 -mt-6 overflow-hidden rounded-t-[2rem] border-y border-gold/25 bg-deep text-cream shadow-[0_-18px_50px_-24px_rgba(18,52,34,0.4)] sm:rounded-t-[2.5rem]"
       onPointerEnter={(e) => {
         if (e.pointerType === "mouse") pausedRef.current = true;
       }}
@@ -107,7 +107,7 @@ export function Marquee() {
           className="h-full w-full"
           style={{
             backgroundImage:
-              "repeating-linear-gradient(60deg, transparent 0 18px, rgba(240,255,214,0.25) 18px 19px), repeating-linear-gradient(-60deg, transparent 0 18px, rgba(240,255,214,0.18) 18px 19px)",
+              "repeating-linear-gradient(60deg, transparent 0 18px, rgba(255,255,255,0.22) 18px 19px), repeating-linear-gradient(-60deg, transparent 0 18px, rgba(255,255,255,0.14) 18px 19px)",
           }}
         />
       </div>

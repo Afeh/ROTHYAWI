@@ -44,7 +44,7 @@ export function Videos() {
   return (
     <section
       id="videos"
-      className="relative scroll-mt-24 overflow-hidden bg-gradient-to-b from-[#4b1f66] via-purple to-forest pb-8 pt-20 text-cream sm:pt-24"
+      className="relative scroll-mt-24 overflow-hidden bg-gradient-to-b from-deep to-forest pb-8 pt-20 text-cream sm:pt-24"
     >
       {/* Floating shapes */}
       <motion.div
@@ -65,7 +65,7 @@ export function Videos() {
         transition={{ duration: 10, repeat: Infinity, ease: "easeInOut" }}
         aria-hidden="true"
       />
-      <div className="pointer-events-none absolute -right-24 top-10 h-96 w-96 rounded-full bg-gold/15 blur-3xl" aria-hidden="true" />
+      <div className="pointer-events-none absolute -right-24 top-10 h-96 w-96 rounded-full bg-gold/10 blur-3xl" aria-hidden="true" />
 
       <div className="container-x relative">
         <div className="mx-auto mb-10 max-w-2xl text-center sm:mb-14">
@@ -115,7 +115,7 @@ export function Videos() {
         labelledBy="video-modal-title"
       >
         {active && (
-          <div className="rounded-b-3xl bg-[#141f0d] text-cream">
+          <div className="rounded-b-3xl bg-deep text-cream">
             {/* Player area */}
             <div className="relative aspect-video w-full overflow-hidden bg-black sm:rounded-t-3xl">
               {useFile && active.src ? (
@@ -155,17 +155,19 @@ export function Videos() {
                     className="absolute inset-0"
                     style={{
                       background:
-                        "radial-gradient(circle at 30% 25%, rgba(232,185,35,0.32), transparent 45%), linear-gradient(135deg, #245c33 0%, #1f3a14 55%, #3d1b52 100%)",
+                        "radial-gradient(circle at 30% 25%, rgba(184,150,62,0.18), transparent 45%), linear-gradient(135deg, #1f5a36 0%, #123422 100%)",
                     }}
                     aria-hidden="true"
                   />
-                  <Image
-                    src={site.logoWebp}
-                    alt=""
-                    width={120}
-                    height={144}
-                    className="relative h-20 w-auto opacity-90 sm:h-24"
-                  />
+                  <span className="relative rounded-2xl bg-white p-2.5 ring-1 ring-gold/30">
+                    <Image
+                      src={site.logoWebp}
+                      alt=""
+                      width={120}
+                      height={144}
+                      className="h-20 w-auto sm:h-24"
+                    />
+                  </span>
                   <p className="relative max-w-sm text-sm text-cream/85 sm:text-base">
                     This video is hosted on Facebook. Open it there to watch.
                   </p>
@@ -173,10 +175,11 @@ export function Videos() {
                     href={active.originalUrl}
                     target="_blank"
                     rel="noopener noreferrer"
+                    variant="light"
                     size="md"
                     className="relative"
                   >
-                    <Play className="h-4 w-4 fill-ink" aria-hidden="true" />
+                    <Play className="h-4 w-4 fill-forest" aria-hidden="true" />
                     Watch on Facebook
                     <ExternalLink className="h-4 w-4" aria-hidden="true" />
                   </Button>

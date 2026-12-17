@@ -4,7 +4,7 @@ import { forwardRef } from "react";
 import type { ButtonHTMLAttributes, AnchorHTMLAttributes, ReactNode } from "react";
 import { cn } from "@/lib/utils";
 
-type Variant = "primary" | "forest" | "purple" | "outline-light" | "outline-dark" | "ghost";
+type Variant = "primary" | "light" | "forest" | "outline-light" | "outline-dark" | "ghost";
 type Size = "sm" | "md" | "lg";
 
 const base =
@@ -12,13 +12,14 @@ const base =
 
 const variants: Record<Variant, string> = {
   primary:
-    "bg-gold text-ink shadow-[0_10px_30px_-10px_rgba(232,185,35,0.75)] hover:bg-[#f2c63f] hover:shadow-[0_14px_36px_-10px_rgba(232,185,35,0.9)]",
-  forest: "bg-forest text-cream hover:bg-[#184d25] shadow-[0_10px_28px_-12px_rgba(30,94,46,0.7)]",
-  purple: "bg-purple text-cream hover:bg-[#59227a] shadow-[0_10px_28px_-12px_rgba(107,42,140,0.7)]",
+    "bg-forest text-white shadow-[0_10px_28px_-16px_rgba(18,52,34,0.5)] hover:bg-deep hover:shadow-[0_14px_32px_-16px_rgba(18,52,34,0.55)]",
+  light:
+    "bg-white text-forest shadow-[0_10px_28px_-16px_rgba(18,52,34,0.45)] hover:bg-gold-soft",
+  forest: "bg-forest text-white hover:bg-deep shadow-[0_10px_28px_-16px_rgba(18,52,34,0.5)]",
   "outline-light":
     "border border-cream/50 text-cream hover:bg-cream/10 hover:border-cream backdrop-blur-sm",
   "outline-dark":
-    "border border-forest/40 text-forest hover:bg-forest hover:text-cream",
+    "border border-forest/40 text-forest hover:bg-forest hover:text-white",
   ghost: "text-forest hover:bg-forest/10",
 };
 

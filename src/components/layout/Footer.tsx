@@ -27,7 +27,7 @@ export function Footer() {
       {/* soft glow */}
       <div
         className="pointer-events-none absolute -left-24 top-0 h-96 w-96 rounded-full opacity-25 blur-3xl"
-        style={{ background: "radial-gradient(circle, #1E5E2E, transparent 70%)" }}
+        style={{ background: "radial-gradient(circle, #1F5A36, transparent 70%)" }}
         aria-hidden="true"
       />
       <div className="container-x relative pt-16 pb-8 sm:pt-20">
@@ -35,7 +35,9 @@ export function Footer() {
           {/* Brand */}
           <div>
             <a href="#hero" onClick={(e) => { e.preventDefault(); scrollToTarget(0); }} className="inline-flex items-center gap-3" aria-label="ROTHYAWI — back to top">
-              <Image src={site.logoWebp} alt={site.logoAlt} width={72} height={87} className="h-16 w-auto sm:h-20" />
+              <span className="rounded-2xl bg-white p-2 shadow-sm ring-1 ring-gold/30">
+                <Image src={site.logoWebp} alt={site.logoAlt} width={72} height={87} className="h-14 w-auto sm:h-16" />
+              </span>
               <span className="font-display text-2xl tracking-wide">ROTHYAWI</span>
             </a>
             <p className="mt-4 max-w-sm font-display text-xl italic text-gold sm:text-2xl">{site.footer.tagline}</p>

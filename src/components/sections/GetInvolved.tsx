@@ -65,11 +65,11 @@ export function GetInvolved() {
   return (
     <section
       id="get-involved"
-      className="relative scroll-mt-24 overflow-hidden bg-gradient-to-b from-paper via-[#f2f5e9] to-paper py-20 text-ink sm:py-24"
+      className="relative scroll-mt-24 overflow-hidden bg-gradient-to-b from-paper via-mist to-paper py-20 text-ink sm:py-24"
     >
       <div
-        className="pointer-events-none absolute -right-32 top-10 h-96 w-96 rounded-full opacity-25 blur-3xl"
-        style={{ background: "radial-gradient(circle, #E8B923, transparent 70%)" }}
+        className="pointer-events-none absolute -right-32 top-10 h-96 w-96 rounded-full opacity-20 blur-3xl"
+        style={{ background: "radial-gradient(circle, #B8963E, transparent 70%)" }}
         aria-hidden="true"
       />
       <div className="container-x relative">
@@ -135,7 +135,7 @@ export function GetInvolved() {
                   {active && (
                     <motion.span
                       layoutId="gi-tab-indicator"
-                      className="absolute inset-0 rounded-full bg-forest shadow-[0_8px_20px_-10px_rgba(30,94,46,0.8)]"
+                      className="absolute inset-0 rounded-full bg-forest"
                       transition={{ type: "spring", stiffness: 380, damping: 32 }}
                       aria-hidden="true"
                     />
@@ -284,7 +284,7 @@ function DonatePanel({ onToast }: { onToast: (tone: ToastState["tone"], title: s
                     transition={{ type: "spring", stiffness: 480, damping: 22 }}
                     className={`rounded-full border px-5 py-2.5 text-sm font-semibold transition-colors duration-200 ${
                       active
-                        ? "border-gold bg-gold text-ink shadow-[0_10px_24px_-12px_rgba(232,185,35,0.9)]"
+                        ? "border-forest bg-forest text-white"
                         : "border-ink/15 bg-paper text-ink/80 hover:border-forest/50 hover:text-forest"
                     }`}
                   >
@@ -349,17 +349,19 @@ function DonatePanel({ onToast }: { onToast: (tone: ToastState["tone"], title: s
         <div className="relative flex min-h-[260px] flex-col justify-between overflow-hidden bg-gradient-to-br from-forest to-deep p-8 text-cream sm:p-10">
           <div
             className="pointer-events-none absolute -right-16 -top-16 h-64 w-64 rounded-full"
-            style={{ background: "radial-gradient(circle, rgba(232,185,35,0.4), transparent 65%)" }}
+            style={{ background: "radial-gradient(circle, rgba(184,150,62,0.16), transparent 65%)" }}
             aria-hidden="true"
           />
           <div
-            className="pointer-events-none absolute inset-0 opacity-[0.08]"
+            className="pointer-events-none absolute inset-0 opacity-[0.06]"
             style={{
-              backgroundImage: "repeating-linear-gradient(45deg, transparent 0 18px, #F0FFD6 18px 19px)",
+              backgroundImage: "repeating-linear-gradient(45deg, transparent 0 18px, #FFFFFF 18px 19px)",
             }}
             aria-hidden="true"
           />
-          <Image src={site.logoWebp} alt={site.logoAlt} width={110} height={132} className="relative h-24 w-auto self-start sm:h-28" />
+          <span className="relative self-start rounded-2xl bg-white p-2.5 ring-1 ring-gold/30">
+            <Image src={site.logoWebp} alt={site.logoAlt} width={110} height={132} className="h-24 w-auto sm:h-28" />
+          </span>
           <div className="relative mt-8">
             <p className="font-display text-2xl italic leading-snug sm:text-3xl">{site.tagline}</p>
             <p className="mt-3 text-sm text-cream/70">{site.fullName}</p>
@@ -524,7 +526,7 @@ function VolunteerForm({ onToast }: { onToast: (tone: ToastState["tone"], title:
               <button
                 type="submit"
                 disabled={isSubmitting}
-                className="inline-flex items-center justify-center gap-2 rounded-full bg-forest px-7 py-3.5 text-[0.95rem] font-semibold text-cream transition hover:bg-[#184d25] active:scale-[0.97] disabled:opacity-60"
+                className="inline-flex items-center justify-center gap-2 rounded-full bg-forest px-7 py-3.5 text-[0.95rem] font-semibold text-white transition hover:bg-deep active:scale-[0.97] disabled:opacity-60"
               >
                 {isSubmitting ? <Loader2 className="h-4 w-4 animate-spin" aria-hidden="true" /> : <Send className="h-4 w-4" aria-hidden="true" />}
                 {isSubmitting ? "Sending…" : cfg.button}
@@ -574,7 +576,7 @@ function PartnerForm({ onToast }: { onToast: (tone: ToastState["tone"], title: s
       ) : (
         <>
           <div className="mb-6 flex items-start gap-3">
-            <span className="grid h-11 w-11 shrink-0 place-items-center rounded-2xl bg-purple/10 text-purple-deep">
+            <span className="grid h-11 w-11 shrink-0 place-items-center rounded-2xl bg-forest/10 text-forest">
               <Handshake className="h-5 w-5" aria-hidden="true" />
             </span>
             <div>
@@ -609,7 +611,7 @@ function PartnerForm({ onToast }: { onToast: (tone: ToastState["tone"], title: s
               <button
                 type="submit"
                 disabled={isSubmitting}
-                className="inline-flex items-center justify-center gap-2 rounded-full bg-purple px-7 py-3.5 text-[0.95rem] font-semibold text-cream transition hover:bg-[#59227a] active:scale-[0.97] disabled:opacity-60"
+                className="inline-flex items-center justify-center gap-2 rounded-full bg-forest px-7 py-3.5 text-[0.95rem] font-semibold text-white transition hover:bg-deep active:scale-[0.97] disabled:opacity-60"
               >
                 {isSubmitting ? <Loader2 className="h-4 w-4 animate-spin" aria-hidden="true" /> : <Send className="h-4 w-4" aria-hidden="true" />}
                 {isSubmitting ? "Sending…" : cfg.button}

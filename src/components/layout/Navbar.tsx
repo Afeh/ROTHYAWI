@@ -106,17 +106,19 @@ export function Navbar() {
             className="flex shrink-0 items-center gap-2.5"
             aria-label="ROTHYAWI — home"
           >
-            <Image
-              src={site.logoWebp}
-              alt=""
-              width={56}
-              height={67}
-              priority
-              className={cn(
-                "w-auto transition-[height] duration-500 ease-[var(--ease-brand)]",
-                scrolled ? "h-9" : "h-11 lg:h-12"
-              )}
-            />
+            <span className="shrink-0 rounded-xl bg-white p-1 shadow-sm ring-1 ring-gold/30">
+              <Image
+                src={site.logoWebp}
+                alt=""
+                width={56}
+                height={67}
+                priority
+                className={cn(
+                  "w-auto transition-[height] duration-500 ease-[var(--ease-brand)]",
+                  scrolled ? "h-8" : "h-10 lg:h-11"
+                )}
+              />
+            </span>
             <span className={cn("font-display text-lg leading-none tracking-wide transition-colors lg:text-xl", textColor)}>
               ROTHYAWI
             </span>
@@ -135,7 +137,7 @@ export function Navbar() {
                     "relative rounded-full px-3 py-2 text-[0.82rem] font-medium tracking-wide transition-colors xl:px-3.5 xl:text-[0.86rem]",
                     onDark
                       ? isActive
-                        ? "text-gold"
+                        ? "text-white"
                         : "text-cream/85 hover:text-cream"
                       : isActive
                         ? "text-forest"
@@ -163,7 +165,10 @@ export function Navbar() {
                 emit("rothyawi:tab", { id: "donate" });
                 scrollToTarget("get-involved");
               }}
-              className="animate-pulse-glow inline-flex items-center gap-1.5 rounded-full bg-gold px-4 py-2 text-sm font-semibold text-ink transition-transform duration-300 hover:scale-[1.04] active:scale-95 sm:px-5 sm:py-2.5"
+              className={cn(
+                "inline-flex items-center gap-1.5 rounded-full px-4 py-2 text-sm font-semibold shadow-[0_8px_20px_-14px_rgba(18,52,34,0.5)] transition-[background-color,color,transform,box-shadow] duration-300 hover:shadow-[0_10px_24px_-14px_rgba(18,52,34,0.55)] active:scale-95 sm:px-5 sm:py-2.5",
+                onDark ? "bg-white text-forest hover:bg-gold-soft" : "bg-forest text-white hover:bg-deep"
+              )}
             >
               <Heart className="h-4 w-4" aria-hidden="true" />
               Donate

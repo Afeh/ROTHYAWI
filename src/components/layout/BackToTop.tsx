@@ -30,7 +30,7 @@ export function BackToTop() {
           transition={{ duration: 0.35, ease: EASE }}
           whileHover={{ y: -3 }}
           whileTap={{ scale: 0.94 }}
-          className="fixed bottom-5 right-5 z-[60] grid h-12 w-12 place-items-center rounded-full bg-gold text-ink shadow-[0_10px_28px_-8px_rgba(232,185,35,0.8)] ring-2 ring-cream/70"
+          className="fixed bottom-5 right-5 z-[60] grid h-12 w-12 place-items-center rounded-full bg-forest text-white shadow-[0_10px_28px_-12px_rgba(18,52,34,0.55)] ring-2 ring-white"
         >
           <ArrowUp className="h-5 w-5" aria-hidden="true" />
         </motion.button>

@@ -6,7 +6,6 @@ import { Providers } from "@/components/Providers";
 import { Navbar } from "@/components/layout/Navbar";
 import { Footer } from "@/components/layout/Footer";
 import { ScrollProgress } from "@/components/layout/ScrollProgress";
-import { CursorFollower } from "@/components/layout/CursorFollower";
 import { Intro } from "@/components/layout/Intro";
 import { BackToTop } from "@/components/layout/BackToTop";
 
@@ -37,7 +36,7 @@ export const metadata: Metadata = {
   applicationName: "ROTHYAWI",
   keywords: [
     "ROTHYAWI",
-    "Stella Adebodé Initiative",
+    "Stella Odebode Initiative",
     "NGO Nigeria",
     "youth empowerment",
     "women empowerment",
@@ -50,13 +49,13 @@ export const metadata: Metadata = {
   openGraph: {
     type: "website",
     locale: "en_NG",
-    url: "/",
+    url: site.url,
     siteName: "ROTHYAWI",
     title,
     description: site.description,
     images: [
       {
-        url: "/assets/og-image.png",
+        url: new URL(site.ogImage, site.url).toString(),
         width: 1200,
         height: 630,
         alt: "ROTHYAWI — Empower, Support, Transform",
@@ -67,7 +66,7 @@ export const metadata: Metadata = {
     card: "summary_large_image",
     title,
     description: site.description,
-    images: ["/assets/og-image.png"],
+    images: [new URL(site.ogImage, site.url).toString()],
   },
   icons: {
     icon: [
@@ -89,7 +88,7 @@ export const metadata: Metadata = {
 export const viewport: Viewport = {
   width: "device-width",
   initialScale: 1,
-  themeColor: "#1E5E2E",
+  themeColor: "#1F5A36",
   colorScheme: "light",
 };
 
@@ -104,9 +103,16 @@ const jsonLd = {
   description: site.description,
   slogan: "Empower. Support. Transform.",
   email: site.contact.email,
+  telephone: site.contact.phone,
   parentOrganization: { "@type": "Organization", name: site.convener },
   sameAs: [site.contact.instagramUrl, ...(site.contact.facebookUrl ? [site.contact.facebookUrl] : [])],
-  address: { "@type": "PostalAddress", addressCountry: "NG" },
+  address: {
+    "@type": "PostalAddress",
+    streetAddress: "No 71, Tola-Adeniyi Bus Stop, Oke Agbara, Bodija-Ashi Road",
+    addressLocality: "Ibadan",
+    addressRegion: "Oyo State",
+    addressCountry: "NG",
+  },
 };
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
@@ -126,7 +132,6 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
         </a>
         <Providers>
           <ScrollProgress />
-          <CursorFollower />
           <Intro />
           <Navbar />
           {children}

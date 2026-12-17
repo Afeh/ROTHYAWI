@@ -25,7 +25,6 @@ copy, and **ROTHYAWI** as the short form. The logo image is untouched.
 
 | Where | Placeholder | In `site.ts` |
 |---|---|---|
-| Focus Areas — expanded modal | `[PLACEHOLDER: programme details]` (all 6 areas) | `focus.areas[].details` |
 | Impact counters | Hidden by flag `showImpact: false`; values show as `0000` | `impact.showImpact`, `impact.counters` |
 | Impact note | `[PLACEHOLDER: impact figures]` | `impact.note` |
 | Videos — titles | `[PLACEHOLDER: video title]` (Video A, Video B) | `videos.items[].title` |
@@ -35,7 +34,7 @@ copy, and **ROTHYAWI** as the short form. The logo image is untouched.
 | Programmes intro | `[PLACEHOLDER: programme or event cards]` | `programmes.intro` |
 | Scholarship | `[PLACEHOLDER: eligibility criteria, dates and award amounts]` | `scholarship.note` |
 | Donate — bank details | `[PLACEHOLDER: bank name]`, `[PLACEHOLDER: account name]`, `[PLACEHOLDER: account number]`, plus the modal note | `getInvolved.donate.bank`, `getInvolved.donate.modalNote` |
-| Contact details | `[PLACEHOLDER: Facebook page link]`, `[PLACEHOLDER: physical address]`, `[PLACEHOLDER: phone number]`, `[PLACEHOLDER: WhatsApp number]` | `contact.facebookUrl`, `contact.address`, `contact.phone`, `contact.whatsapp` |
+| Contact details | `[PLACEHOLDER: Facebook page link]` | `contact.facebookUrl` |
 | Footer | `[PLACEHOLDER: Facebook page link]` | `contact.facebookUrl` |
 
 ## 4. Open questions (do not block the build)
@@ -48,10 +47,11 @@ copy, and **ROTHYAWI** as the short form. The logo image is untouched.
 4. Original video files (MP4, preferred) and real titles / captions.
    The code supports three modes: `"file"`, `"facebook"`, `"fallback"` (see README).
 5. Real photos of programmes (with consent), partner / sponsor logos, testimonials.
-6. Physical address, phone / WhatsApp number, Facebook page URL, confirmation of the
-   Instagram handle (`@rothyawi`, linked to `https://instagram.com/rothyawi`).
-7. Custom domain name — set `NEXT_PUBLIC_SITE_URL` in `.env` (the code currently uses
-   `https://rothyawi.example` as a safe placeholder for sitemap / Open Graph URLs).
+6. Facebook page URL, and confirmation of the Instagram handle (`@rothyawi`, linked to
+   `https://instagram.com/rothyawi`). The physical address and phone / WhatsApp number are
+   supplied and set in `site.ts` (`contact.address`, `contact.phone`, `contact.whatsapp`).
+7. Custom domain name — set `NEXT_PUBLIC_SITE_URL` in `.env` (the code currently defaults to
+   `https://rothyawi-phi.vercel.app` for canonical, sitemap and Open Graph URLs).
 8. Contact form delivery provider — set `CONTACT_PROVIDER` + keys in `.env` (see README).
 
 ## 5. Assets generated from the supplied logo
@@ -60,7 +60,7 @@ copy, and **ROTHYAWI** as the short form. The logo image is untouched.
   artefact removed, not stretched or recoloured.
 - `public/icons/` — `favicon-32.png`, `apple-touch-icon.png` (180), `icon-192.png`,
   `icon-512.png`; plus `src/app/icon.png` (48) used by Next.js as the favicon.
-- `public/assets/og-image.png` — 1200×630, logo on forest green gradient.
+- `public/assets/og-image.png` — 1200×630, logo on a white plate over a forest-to-deep-green gradient.
 - `public/assets/*-reference.jpeg` and `logo-original.jpeg` — the original supplied files,
   kept for reference only; they are **not** embedded in the page.
 - Mission and Vision are live HTML, recreated from the supplied cards — the images are

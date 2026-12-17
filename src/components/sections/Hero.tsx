@@ -68,17 +68,17 @@ export function Hero() {
       onPointerMove={onPointerMove}
       onPointerLeave={onPointerLeave}
       aria-label="Welcome"
-      className="sticky top-0 z-0 flex min-h-[100svh] items-center overflow-hidden bg-gradient-to-br from-forest via-[#1a5129] to-deep text-cream"
+      className="sticky top-0 z-0 flex min-h-[100svh] items-center overflow-hidden bg-gradient-to-br from-forest to-deep text-cream"
     >
-      {/* Soft rotating gold sunburst echoing the logo rays */}
+      {/* Faint rotating gold sunburst echoing the logo rays */}
       <div className="pointer-events-none absolute inset-0" aria-hidden="true">
         <div
-          className="absolute -right-[22%] top-1/2 h-[90vmin] w-[90vmin] -translate-y-1/2 rounded-full opacity-70 sm:-right-[10%]"
-          style={{ background: "radial-gradient(circle, rgba(232,185,35,0.28) 0%, rgba(232,185,35,0.08) 40%, transparent 68%)" }}
+          className="absolute -right-[22%] top-1/2 h-[90vmin] w-[90vmin] -translate-y-1/2 rounded-full opacity-60 sm:-right-[10%]"
+          style={{ background: "radial-gradient(circle, rgba(184,150,62,0.12) 0%, rgba(184,150,62,0.04) 40%, transparent 68%)" }}
         />
         <svg
           viewBox="0 0 800 800"
-          className={`absolute -right-[28%] top-1/2 h-[105vmin] w-[105vmin] -translate-y-1/2 opacity-[0.16] sm:-right-[14%] ${reduced ? "" : "animate-spin-slow"}`}
+          className={`absolute -right-[28%] top-1/2 h-[105vmin] w-[105vmin] -translate-y-1/2 opacity-[0.12] sm:-right-[14%] ${reduced ? "" : "animate-spin-slow"}`}
         >
           {Array.from({ length: 28 }).map((_, i) => {
             const a = (i / 28) * Math.PI * 2;
@@ -91,7 +91,7 @@ export function Hero() {
                 y1={Math.round((400 + Math.sin(a) * r1) * 10) / 10}
                 x2={Math.round((400 + Math.cos(a) * r2) * 10) / 10}
                 y2={Math.round((400 + Math.sin(a) * r2) * 10) / 10}
-                stroke="#E8B923"
+                stroke="#B8963E"
                 strokeWidth={i % 2 === 0 ? 4 : 2}
                 strokeLinecap="round"
               />
@@ -103,7 +103,7 @@ export function Hero() {
           className="absolute inset-0 opacity-[0.07]"
           style={{
             backgroundImage:
-              "radial-gradient(circle at 1px 1px, #F0FFD6 1px, transparent 0), repeating-linear-gradient(45deg, transparent 0 22px, rgba(240,255,214,0.6) 22px 23px)",
+              "radial-gradient(circle at 1px 1px, #FFFFFF 1px, transparent 0), repeating-linear-gradient(45deg, transparent 0 22px, rgba(255,255,255,0.6) 22px 23px)",
             backgroundSize: "26px 26px, 100% 100%",
           }}
         />
@@ -115,14 +115,14 @@ export function Hero() {
         PARTICLES.map((p, i) => (
           <motion.div
             key={i}
-            className="pointer-events-none absolute hidden text-gold/70 sm:block"
+            className={`pointer-events-none absolute hidden sm:block ${p.kind === "leaf" ? "text-sage/60" : "text-gold-soft/60"}`}
             style={{ left: p.left, top: p.top, width: p.size, height: p.size }}
             aria-hidden="true"
             animate={{
               y: [0, -p.depth, 0, p.depth * 0.6, 0],
               x: [0, p.depth * 0.5, 0, -p.depth * 0.4, 0],
               rotate: [0, 18, -10, 12, 0],
-              opacity: [0.35, 0.85, 0.45, 0.75, 0.35],
+              opacity: [0.2, 0.55, 0.28, 0.45, 0.2],
             }}
             transition={{ duration: p.dur, delay: p.delay, repeat: Infinity, ease: "easeInOut" }}
           >
@@ -168,7 +168,7 @@ export function Hero() {
                         <motion.path
                           d="M4 14 C 60 4, 120 20, 180 10 S 280 6, 316 12"
                           fill="none"
-                          stroke="#E8B923"
+                          stroke="#B8963E"
                           strokeWidth="6"
                           strokeLinecap="round"
                           initial={{ pathLength: 0, opacity: 0 }}
@@ -203,6 +203,7 @@ export function Hero() {
             <MagneticButton>
               <Button
                 href="#get-involved"
+                variant="light"
                 size="lg"
                 onClick={(e) => {
                   e.preventDefault();
@@ -218,7 +219,6 @@ export function Hero() {
               href="#videos"
               variant="outline-light"
               size="lg"
-              data-cursor="play"
               onClick={(e) => {
                 e.preventDefault();
                 emit("rothyawi:video", { id: "video-a" });
@@ -278,15 +278,17 @@ export function Hero() {
               style={tiltEnabled ? { rotateX: srx, rotateY: sry, transformPerspective: 900 } : undefined}
               className={reduced ? "" : "animate-float"}
             >
-              <Image
-                src={site.logoWebp}
-                alt={site.logoAlt}
-                width={420}
-                height={506}
-                priority
-                sizes="(max-width: 1024px) 62vw, 380px"
-                className="h-auto w-[min(58vw,230px)] drop-shadow-[0_30px_40px_rgba(0,0,0,0.35)] sm:w-[260px] lg:w-[340px] xl:w-[380px]"
-              />
+              <div className="rounded-[2rem] bg-white p-4 shadow-[0_30px_60px_-28px_rgba(0,0,0,0.5)] ring-1 ring-gold/30 sm:p-5">
+                <Image
+                  src={site.logoWebp}
+                  alt={site.logoAlt}
+                  width={420}
+                  height={506}
+                  priority
+                  sizes="(max-width: 1024px) 62vw, 380px"
+                  className="h-auto w-[min(52vw,200px)] sm:w-[230px] lg:w-[300px] xl:w-[340px]"
+                />
+              </div>
             </motion.div>
           </motion.div>
         </motion.div>

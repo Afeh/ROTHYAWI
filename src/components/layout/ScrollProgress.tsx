@@ -34,7 +34,7 @@ export function ScrollProgress() {
     <div className="pointer-events-none fixed inset-x-0 top-0 z-[95] h-[3px]" aria-hidden="true">
       <div
         ref={barRef}
-        className="h-full w-full origin-left bg-gradient-to-r from-gold via-[#f6d465] to-gold"
+        className="h-full w-full origin-left bg-gold"
         style={{ transform: "scaleX(0)" }}
       />
     </div>

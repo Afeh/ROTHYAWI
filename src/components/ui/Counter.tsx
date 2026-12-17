@@ -51,20 +51,20 @@ export function Counter({ value, placeholder, label, suffix = "" }: Props) {
       {/* Gold sparkle burst at completion */}
       {done && hasValue && !reduced && (
         <span className="pointer-events-none absolute -top-3 left-1/2 h-0 w-0" aria-hidden="true">
-          {Array.from({ length: 10 }).map((_, i) => {
-            const angle = (i / 10) * Math.PI * 2;
+          {Array.from({ length: 6 }).map((_, i) => {
+            const angle = (i / 6) * Math.PI * 2;
             return (
               <motion.span
                 key={i}
                 className="absolute block h-1.5 w-1.5 rounded-full bg-gold"
                 initial={{ x: 0, y: 0, opacity: 1, scale: 1 }}
                 animate={{
-                  x: Math.cos(angle) * 46,
-                  y: Math.sin(angle) * 36,
+                  x: Math.cos(angle) * 36,
+                  y: Math.sin(angle) * 28,
                   opacity: 0,
                   scale: 0.3,
                 }}
-                transition={{ duration: 0.9, ease: [0.22, 1, 0.36, 1], delay: i * 0.015 }}
+                transition={{ duration: 1.4, ease: [0.22, 1, 0.36, 1], delay: i * 0.02 }}
               />
             );
           })}

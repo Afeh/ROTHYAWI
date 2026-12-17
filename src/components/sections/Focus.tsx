@@ -13,7 +13,7 @@ import { ArrowRight, Plus, X } from "lucide-react";
 import { site, type FocusArea } from "@/content/site";
 import { EASE, VIEWPORT_ONCE } from "@/lib/animations";
 import { useFinePointer } from "@/lib/hooks";
-import { PlaceholderText } from "@/components/ui/Placeholder";
+import { Button } from "@/components/ui/Button";
 import { getLenis, scrollToTarget } from "@/lib/scroll";
 import { emit } from "@/lib/bus";
 
@@ -27,10 +27,10 @@ export function Focus() {
   const close = useCallback(() => setActiveId(null), []);
 
   return (
-    <section id="focus" className="relative scroll-mt-24 overflow-hidden bg-forest pb-4 text-cream">
+    <section id="focus" className="relative scroll-mt-24 overflow-hidden bg-mist pb-4 text-ink">
       {/* soft organic shapes */}
       <div className="pointer-events-none absolute -right-32 top-10 h-96 w-96 rounded-full bg-gold/10 blur-3xl" aria-hidden="true" />
-      <div className="pointer-events-none absolute -left-24 bottom-24 h-80 w-80 rounded-full bg-purple/25 blur-3xl" aria-hidden="true" />
+      <div className="pointer-events-none absolute -left-24 bottom-24 h-80 w-80 rounded-full bg-sage/40 blur-3xl" aria-hidden="true" />
 
       <div className="container-x relative pt-20 pb-20 sm:pt-24 sm:pb-24">
         <div className="mb-10 max-w-2xl sm:mb-14">
@@ -39,7 +39,7 @@ export function Focus() {
             whileInView={{ opacity: 1, y: 0 }}
             viewport={VIEWPORT_ONCE}
             transition={{ duration: 0.6, ease: EASE }}
-            className="mb-4 inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.22em] text-gold"
+            className="mb-4 inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.22em] text-forest"
           >
             <span className="h-px w-8 bg-gold" aria-hidden="true" />
             What we do
@@ -58,7 +58,7 @@ export function Focus() {
             whileInView={{ opacity: 1 }}
             viewport={VIEWPORT_ONCE}
             transition={{ duration: 0.7, delay: 0.15 }}
-            className="mt-4 text-base text-cream/75 sm:text-lg"
+            className="mt-4 text-base text-ink/70 sm:text-lg"
           >
             {site.focus.intro}
           </motion.p>
@@ -78,6 +78,30 @@ export function Focus() {
             </motion.div>
           ))}
         </div>
+
+        {/* Closing line under the grid */}
+        <motion.div
+          initial={{ opacity: 0, y: 22 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true, amount: 0.4 }}
+          transition={{ duration: 0.7, ease: EASE }}
+          className="mt-12 flex flex-col items-center gap-5 text-center sm:mt-16"
+        >
+          <span className="h-px w-12 bg-gold" aria-hidden="true" />
+          <p className="font-display text-2xl italic text-deep sm:text-3xl">
+            {site.focus.closing.line}
+          </p>
+          <Button
+            size="lg"
+            onClick={() => {
+              emit("rothyawi:tab", { id: "volunteer" });
+              scrollToTarget("get-involved");
+            }}
+          >
+            {site.focus.closing.cta}
+            <ArrowRight className="h-4 w-4" aria-hidden="true" />
+          </Button>
+        </motion.div>
       </div>
 
       <AnimatePresence>
@@ -107,7 +131,7 @@ function AreaCard({
   const sry = useSpring(ry, { stiffness: 200, damping: 20 });
   const gx = useMotionValue(50);
   const gy = useMotionValue(50);
-  const glare = useMotionTemplate`radial-gradient(circle at ${gx}% ${gy}%, rgba(240,255,214,0.22), transparent 55%)`;
+  const glare = useMotionTemplate`radial-gradient(circle at ${gx}% ${gy}%, rgba(31,90,54,0.08), transparent 55%)`;
 
   const onMove = (e: React.PointerEvent<HTMLDivElement>) => {
     if (!tilt || !ref.current) return;
@@ -134,7 +158,7 @@ function AreaCard({
       onClick={onOpen}
       style={tilt ? { rotateX: srx, rotateY: sry, transformPerspective: 900 } : undefined}
       animate={{ opacity: dimmed ? 0 : 1 }}
-      className="group relative flex h-full cursor-pointer flex-col overflow-hidden rounded-3xl border border-cream/12 bg-[#174c26]/80 p-6 shadow-[0_24px_50px_-30px_rgba(0,0,0,0.7)] backdrop-blur-sm transition-colors duration-300 hover:border-gold/50 sm:p-7"
+      className="group relative flex h-full cursor-pointer flex-col overflow-hidden rounded-3xl border border-forest/10 bg-white p-6 shadow-[0_24px_50px_-36px_rgba(22,33,15,0.45)] backdrop-blur-sm transition-colors duration-300 hover:border-gold/60 sm:p-7"
     >
       {/* Glare */}
       {tilt && (
@@ -145,12 +169,12 @@ function AreaCard({
         />
       )}
 
-      <div className="relative mb-6 inline-flex h-14 w-14 items-center justify-center rounded-2xl bg-gold/15 text-gold ring-1 ring-gold/30">
+      <div className="relative mb-6 inline-flex h-14 w-14 items-center justify-center rounded-2xl bg-gold-soft/60 text-forest ring-1 ring-gold/40">
         <AreaIcon name={area.icon} />
       </div>
 
-      <h3 className="relative font-display text-[1.4rem] leading-tight text-cream sm:text-2xl">{area.title}</h3>
-      <p className="relative mt-3 flex-1 text-[0.95rem] leading-relaxed text-cream/75">{area.description}</p>
+      <h3 className="relative font-display text-[1.4rem] leading-tight text-ink sm:text-2xl">{area.title}</h3>
+      <p className="relative mt-3 flex-1 text-[0.95rem] leading-relaxed text-ink/70">{area.description}</p>
 
       <button
         type="button"
@@ -158,7 +182,7 @@ function AreaCard({
           e.stopPropagation();
           onOpen();
         }}
-        className="relative mt-6 inline-flex w-fit items-center gap-2 rounded-full border border-cream/20 px-4 py-2 text-sm font-medium text-cream transition-colors duration-300 group-hover:border-gold group-hover:bg-gold group-hover:text-ink"
+        className="relative mt-6 inline-flex w-fit items-center gap-2 rounded-full border border-forest/25 px-4 py-2 text-sm font-medium text-forest transition-colors duration-300 group-hover:border-forest group-hover:bg-forest group-hover:text-white"
         aria-label={`Learn more about ${area.title}`}
       >
         Learn more
@@ -255,8 +279,8 @@ function FocusDialog({ area, onClose }: { area: FocusArea; onClose: () => void }
         </h3>
         <p className="mt-3 text-base leading-relaxed text-ink/75 sm:text-lg">{area.description}</p>
 
-        <div className="mt-6 rounded-2xl border border-dashed border-gold/70 bg-gold/10 p-4 text-[0.95rem] leading-relaxed text-ink/85 sm:p-5">
-          <PlaceholderText text={area.details} />
+        <div className="mt-6 rounded-2xl border border-forest/10 bg-mist/60 p-4 text-[0.95rem] leading-relaxed text-ink/85 sm:p-5">
+          <p>{area.details}</p>
         </div>
 
         <div className="mt-7 flex flex-wrap items-center gap-3">
@@ -269,7 +293,7 @@ function FocusDialog({ area, onClose }: { area: FocusArea; onClose: () => void }
                 scrollToTarget("get-involved");
               }, 80);
             }}
-            className="inline-flex items-center gap-2 rounded-full bg-forest px-5 py-2.5 text-sm font-semibold text-cream transition hover:bg-[#184d25]"
+            className="inline-flex items-center gap-2 rounded-full bg-forest px-5 py-2.5 text-sm font-semibold text-white transition hover:bg-deep"
           >
             Get involved
             <ArrowRight className="h-4 w-4" aria-hidden="true" />

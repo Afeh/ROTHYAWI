@@ -107,25 +107,23 @@ await sharp(await squareLogo(64)).resize(32, 32).toFile(path.join(icons, "favico
 // write ICO on some builds. Write PNG favicons and reference them in metadata.
 await sharp(await squareLogo(48)).toFormat("png").toFile(path.join(ROOT, "src", "app", "icon.png"));
 
-// OG image 1200x630: logo centred on a forest-to-deep-green gradient
-const { createCanvas } = await import("node:canvas").catch(() => ({}));
-
-const logoForOg = await sharp(trimmedBuffer).trim({ threshold: 1 }).resize({ height: 470 }).png().toBuffer();
+// OG image 1200x630: logo on a white plate over a forest-to-deep-green gradient
+const logoForOg = await sharp(trimmedBuffer).trim({ threshold: 1 }).resize({ height: 400 }).png().toBuffer();
 const svgBg = Buffer.from(`
 <svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630">
   <defs>
     <linearGradient id="g" x1="0" y1="0" x2="1" y2="1">
-      <stop offset="0" stop-color="#1E5E2E"/>
-      <stop offset="1" stop-color="#1F3A14"/>
+      <stop offset="0" stop-color="#1F5A36"/>
+      <stop offset="1" stop-color="#123422"/>
     </linearGradient>
     <radialGradient id="sun" cx="50%" cy="46%" r="55%">
-      <stop offset="0" stop-color="#E8B923" stop-opacity="0.30"/>
-      <stop offset="1" stop-color="#E8B923" stop-opacity="0"/>
+      <stop offset="0" stop-color="#B8963E" stop-opacity="0.10"/>
+      <stop offset="1" stop-color="#B8963E" stop-opacity="0"/>
     </radialGradient>
   </defs>
   <rect width="1200" height="630" fill="url(#g)"/>
   <rect width="1200" height="630" fill="url(#sun)"/>
-  <circle cx="600" cy="290" r="238" fill="none" stroke="#E8B923" stroke-width="3" stroke-opacity="0.55"/>
+  <rect x="378" y="65" width="444" height="500" rx="44" fill="#FFFFFF" stroke="#B8963E" stroke-width="3"/>
 </svg>`);
 await sharp(svgBg)
   .composite([{ input: logoForOg, gravity: "centre" }])
