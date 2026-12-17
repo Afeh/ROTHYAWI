@@ -18,7 +18,6 @@ import {
 } from "lucide-react";
 import { site } from "@/content/site";
 import { Field, Input, Select, Textarea } from "@/components/ui/Field";
-import { Placeholder } from "@/components/ui/Placeholder";
 import { SuccessCheck } from "@/components/ui/SuccessCheck";
 import { Toast, type ToastState } from "@/components/ui/Toast";
 import { contactSchema, type ContactValues } from "@/lib/validation";
@@ -258,12 +257,19 @@ export function Contact() {
               </div>
             </div>
 
-            {/* Facebook (URL not supplied yet) */}
+            {/* Facebook */}
             <DetailCard
               icon={<Facebook className="h-5 w-5" aria-hidden="true" />}
               label="Facebook"
             >
-              <Placeholder>[PLACEHOLDER: Facebook page link]</Placeholder>
+              <a
+                href={site.contact.facebookUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="font-medium text-ink underline-offset-4 hover:text-forest hover:underline"
+              >
+                ROTHYAWI on Facebook
+              </a>
             </DetailCard>
 
             {/* Address */}

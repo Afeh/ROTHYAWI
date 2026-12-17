@@ -67,8 +67,7 @@ export const site = {
     email: "rothyawi@gmail.com",
     instagramHandle: "@rothyawi",
     instagramUrl: "https://instagram.com/rothyawi",
-    // Facebook URL is still unknown — shown as a styled placeholder in PLACEHOLDERS.md
-    facebookUrl: null as string | null,
+    facebookUrl: "https://www.facebook.com/profile.php?id=61586652668672",
     address: "No 71, Tola-Adeniyi Bus Stop, Oke Agbara, Bodija-Ashi Road, Ibadan, Oyo State, Nigeria",
     phone: "+234 803 489 1880",
     whatsapp: "+234 803 489 1880",

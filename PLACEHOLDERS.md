@@ -34,8 +34,6 @@ copy, and **ROTHYAWI** as the short form. The logo image is untouched.
 | Programmes intro | `[PLACEHOLDER: programme or event cards]` | `programmes.intro` |
 | Scholarship | `[PLACEHOLDER: eligibility criteria, dates and award amounts]` | `scholarship.note` |
 | Donate — bank details | `[PLACEHOLDER: bank name]`, `[PLACEHOLDER: account name]`, `[PLACEHOLDER: account number]`, plus the modal note | `getInvolved.donate.bank`, `getInvolved.donate.modalNote` |
-| Contact details | `[PLACEHOLDER: Facebook page link]` | `contact.facebookUrl` |
-| Footer | `[PLACEHOLDER: Facebook page link]` | `contact.facebookUrl` |
 
 ## 4. Open questions (do not block the build)
 
@@ -47,9 +45,10 @@ copy, and **ROTHYAWI** as the short form. The logo image is untouched.
 4. Original video files (MP4, preferred) and real titles / captions.
    The code supports three modes: `"file"`, `"facebook"`, `"fallback"` (see README).
 5. Real photos of programmes (with consent), partner / sponsor logos, testimonials.
-6. Facebook page URL, and confirmation of the Instagram handle (`@rothyawi`, linked to
-   `https://instagram.com/rothyawi`). The physical address and phone / WhatsApp number are
-   supplied and set in `site.ts` (`contact.address`, `contact.phone`, `contact.whatsapp`).
+6. Confirmation of the Instagram handle (`@rothyawi`, linked to
+   `https://instagram.com/rothyawi`). The physical address, phone / WhatsApp number and
+   Facebook page URL are supplied and set in `site.ts` (`contact.address`,
+   `contact.phone`, `contact.whatsapp`, `contact.facebookUrl`).
 7. Custom domain name — set `NEXT_PUBLIC_SITE_URL` in `.env` (the code currently defaults to
    `https://rothyawi-phi.vercel.app` for canonical, sitemap and Open Graph URLs).
 8. Contact form delivery provider — set `CONTACT_PROVIDER` + keys in `.env` (see README).

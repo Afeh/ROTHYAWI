@@ -4,7 +4,6 @@ import Image from "next/image";
 import { motion, useReducedMotion } from "framer-motion";
 import { ArrowUp, Facebook, Instagram, Mail } from "lucide-react";
 import { site } from "@/content/site";
-import { Placeholder } from "@/components/ui/Placeholder";
 import { scrollToTarget } from "@/lib/scroll";
 import { EASE, VIEWPORT_ONCE } from "@/lib/animations";
 import { useMounted } from "@/lib/hooks";
@@ -94,9 +93,16 @@ export function Footer() {
                   {site.contact.instagramHandle}
                 </a>
               </li>
-              <li className="inline-flex items-center gap-2.5 text-cream/75">
-                <Facebook className="h-4 w-4 text-gold" aria-hidden="true" />
-                <Placeholder tone="dark">[PLACEHOLDER: Facebook page link]</Placeholder>
+              <li>
+                <a
+                  href={site.contact.facebookUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-2.5 text-cream/85 underline-offset-4 transition hover:text-gold hover:underline"
+                >
+                  <Facebook className="h-4 w-4 text-gold" aria-hidden="true" />
+                  ROTHYAWI on Facebook
+                </a>
               </li>
             </ul>
           </div>
