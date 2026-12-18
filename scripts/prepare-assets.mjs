@@ -89,46 +89,35 @@ await sharp(trimmedBuffer)
   .webp({ quality: 90 })
   .toFile(path.join(OUT, "logo.webp"));
 
-// Square icon versions (pad to square, transparent)
-const sq = Math.max(lw, lh);
-const squareLogo = (size) =>
-  sharp(trimmedBuffer)
-    .trim({ threshold: 1 })
-    .resize(size, size, { fit: "contain", background: { r: 0, g: 0, b: 0, alpha: 0 } })
-    .png()
-    .toBuffer();
-
-await sharp(await squareLogo(512)).toFile(path.join(icons, "icon-512.png"));
-await sharp(await squareLogo(192)).toFile(path.join(icons, "icon-192.png"));
-await sharp(await squareLogo(180)).toFile(path.join(icons, "apple-touch-icon.png"));
-await sharp(await squareLogo(64)).toFile(path.join(OUT, "favicon-32.png"));
-await sharp(await squareLogo(64)).resize(32, 32).toFile(path.join(icons, "favicon-32.png"));
-// favicon.ico: use a 48px PNG inside .ico container is not trivial; sharp can
-// write ICO on some builds. Write PNG favicons and reference them in metadata.
-await sharp(await squareLogo(48)).toFormat("png").toFile(path.join(ROOT, "src", "app", "icon.png"));
-
-// OG image 1200x630: logo on a white plate over a forest-to-deep-green gradient
-const logoForOg = await sharp(trimmedBuffer).trim({ threshold: 1 }).resize({ height: 400 }).png().toBuffer();
-const svgBg = Buffer.from(`
-<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630">
-  <defs>
-    <linearGradient id="g" x1="0" y1="0" x2="1" y2="1">
-      <stop offset="0" stop-color="#1F5A36"/>
-      <stop offset="1" stop-color="#123422"/>
-    </linearGradient>
-    <radialGradient id="sun" cx="50%" cy="46%" r="55%">
-      <stop offset="0" stop-color="#B8963E" stop-opacity="0.10"/>
-      <stop offset="1" stop-color="#B8963E" stop-opacity="0"/>
-    </radialGradient>
-  </defs>
-  <rect width="1200" height="630" fill="url(#g)"/>
-  <rect width="1200" height="630" fill="url(#sun)"/>
-  <rect x="378" y="65" width="444" height="500" rx="44" fill="#FFFFFF" stroke="#B8963E" stroke-width="3"/>
+// Square icon versions: clean "R" monogram on flat green (v3 — no illustration).
+const monogramSvg = (size) =>
+  Buffer.from(`
+<svg xmlns="http://www.w3.org/2000/svg" width="${size}" height="${size}" viewBox="0 0 ${size} ${size}">
+  <rect width="${size}" height="${size}" fill="#1F5A36"/>
+  <text x="50%" y="72%" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-weight="700" font-size="${Math.round(size * 0.6)}" fill="#FBF6E9">R</text>
+  <rect x="0" y="${size - Math.max(4, Math.round(size * 0.03))}" width="${size}" height="${Math.max(4, Math.round(size * 0.03))}" fill="#C9962B"/>
 </svg>`);
-await sharp(svgBg)
-  .composite([{ input: logoForOg, gravity: "centre" }])
-  .png()
-  .toFile(path.join(OUT, "og-image.png"));
+
+const mono = (size) => sharp(monogramSvg(size)).png().toBuffer();
+
+await sharp(await mono(512)).toFile(path.join(icons, "icon-512.png"));
+await sharp(await mono(192)).toFile(path.join(icons, "icon-192.png"));
+await sharp(await mono(180)).toFile(path.join(icons, "apple-touch-icon.png"));
+await sharp(await mono(64)).resize(32, 32).toFile(path.join(OUT, "favicon-32.png"));
+await sharp(await mono(64)).resize(32, 32).toFile(path.join(icons, "favicon-32.png"));
+await sharp(await mono(48)).toFile(path.join(ROOT, "src", "app", "icon.png"));
+
+// OG image 1200x630: wordmark on flat green + gold line (v3 — no illustration).
+const ogSvg = Buffer.from(`
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630">
+  <rect width="1200" height="630" fill="#1F5A36"/>
+  <rect x="0" y="0" width="1200" height="14" fill="#C9962B"/>
+  <text x="84" y="310" font-family="Arial, Helvetica, sans-serif" font-weight="700" font-size="132" letter-spacing="4" fill="#FFFFFF">ROTHYAWI</text>
+  <rect x="88" y="352" width="132" height="8" fill="#C9962B"/>
+  <text x="88" y="424" font-family="Arial, Helvetica, sans-serif" font-size="36" fill="#FBF6E9">Reach Out to the Helpless Youth and Women Initiative</text>
+  <text x="88" y="486" font-family="Arial, Helvetica, sans-serif" font-size="30" fill="#C9962B">Empower. Support. Transform.</text>
+</svg>`);
+await sharp(ogSvg).png().toFile(path.join(OUT, "og-image.png"));
 
 // Copy the Mission/Vision reference images (not embedded in the page, only kept for reference)
 import { copyFile } from "node:fs/promises";

@@ -36,26 +36,26 @@ export function Toast({
       <AnimatePresence>
         {toast.open && (
           <motion.div
-            initial={{ opacity: 0, y: 24, scale: 0.96 }}
-            animate={{ opacity: 1, y: 0, scale: 1 }}
-            exit={{ opacity: 0, y: 16, scale: 0.97 }}
-            transition={{ duration: 0.4, ease: EASE }}
-            className="pointer-events-auto flex w-full max-w-md items-start gap-3 rounded-2xl bg-deep px-4 py-3.5 text-cream shadow-2xl ring-1 ring-cream/15"
+            initial={{ opacity: 0, y: 16 }}
+            animate={{ opacity: 1, y: 0 }}
+            exit={{ opacity: 0, y: 12 }}
+            transition={{ duration: 0.3, ease: EASE }}
+            className="pointer-events-auto flex w-full max-w-md items-start gap-3 rounded-[2px] bg-green-dark px-4 py-3.5 text-white shadow-[0_16px_40px_-16px_rgba(0,0,0,0.5)] ring-1 ring-white/15"
           >
             {toast.tone === "success" ? (
               <CheckCircle2 className="mt-0.5 h-5 w-5 shrink-0 text-gold" aria-hidden="true" />
             ) : (
-              <AlertCircle className="mt-0.5 h-5 w-5 shrink-0 text-[#ffb4a8]" aria-hidden="true" />
+              <AlertCircle className="mt-0.5 h-5 w-5 shrink-0 text-gold" aria-hidden="true" />
             )}
             <div className="min-w-0 flex-1">
               <p className="text-sm font-semibold">{toast.title}</p>
-              <p className="mt-0.5 text-sm text-cream/80">{toast.message}</p>
+              <p className="mt-0.5 text-sm text-white/85">{toast.message}</p>
             </div>
             <button
               type="button"
               onClick={onClose}
               aria-label="Dismiss notification"
-              className="rounded-full p-1 text-cream/70 transition hover:bg-cream/10 hover:text-cream"
+              className="rounded-[2px] p-1 text-white/70 transition-colors hover:bg-white/10 hover:text-white"
             >
               <X className="h-4 w-4" aria-hidden="true" />
             </button>

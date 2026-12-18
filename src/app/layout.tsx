@@ -1,27 +1,23 @@
 import type { Metadata, Viewport } from "next";
-import { Playfair_Display, Poppins } from "next/font/google";
+import { Josefin_Sans, Open_Sans } from "next/font/google";
 import "./globals.css";
 import { site } from "@/content/site";
 import { Providers } from "@/components/Providers";
 import { Navbar } from "@/components/layout/Navbar";
-import { Footer } from "@/components/layout/Footer";
-import { ScrollProgress } from "@/components/layout/ScrollProgress";
-import { Intro } from "@/components/layout/Intro";
 import { BackToTop } from "@/components/layout/BackToTop";
 
-const playfair = Playfair_Display({
+const josefin = Josefin_Sans({
   subsets: ["latin"],
-  variable: "--font-playfair",
+  variable: "--font-josefin",
   display: "swap",
-  style: ["normal", "italic"],
-  weight: ["400", "500", "600", "700"],
+  weight: ["600", "700"],
 });
 
-const poppins = Poppins({
+const openSans = Open_Sans({
   subsets: ["latin"],
-  variable: "--font-poppins",
+  variable: "--font-opensans",
   display: "swap",
-  weight: ["400", "500", "600"],
+  weight: ["400", "600"],
 });
 
 const title = "ROTHYAWI | Reach Out to the Helpless Youth and Women Initiative, Nigeria";
@@ -58,7 +54,7 @@ export const metadata: Metadata = {
         url: new URL(site.ogImage, site.url).toString(),
         width: 1200,
         height: 630,
-        alt: "ROTHYAWI — Empower, Support, Transform",
+        alt: "ROTHYAWI — Reach Out to the Helpless Youth and Women Initiative",
       },
     ],
   },
@@ -117,7 +113,7 @@ const jsonLd = {
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
-    <html lang="en-NG" className={`${playfair.variable} ${poppins.variable}`}>
+    <html lang="en-NG" className={`${josefin.variable} ${openSans.variable}`}>
       <body>
         <script
           type="application/ld+json"
@@ -126,13 +122,11 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
         />
         <a
           href="#main"
-          className="sr-only rounded-full bg-gold px-5 py-3 font-semibold text-ink focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[300]"
+          className="sr-only bg-gold px-5 py-3 font-semibold text-green-dark focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[300]"
         >
           Skip to content
         </a>
         <Providers>
-          <ScrollProgress />
-          <Intro />
           <Navbar />
           {children}
           <BackToTop />

@@ -1,16 +1,16 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import Image from "next/image";
 import { motion } from "framer-motion";
 import { ExternalLink, FileText, Play } from "lucide-react";
 import { site, type VideoItem } from "@/content/site";
 import { VideoCard } from "@/components/ui/VideoCard";
 import { Modal } from "@/components/ui/Modal";
 import { Button } from "@/components/ui/Button";
-import { PlaceholderText } from "@/components/ui/Placeholder";
+import { PlaceholderText, PhotoPlaceholder } from "@/components/ui/Placeholder";
 import { on } from "@/lib/bus";
-import { EASE, VIEWPORT_ONCE } from "@/lib/animations";
-import Image from "next/image";
+import { reveal } from "@/lib/animations";
 
 const VIDEOS: VideoItem[] = site.videos.items.map((v) => ({ ...v }));
 
@@ -29,7 +29,7 @@ export function Videos() {
   const [activeId, setActiveId] = useState<string | null>(null);
   const active = VIDEOS.find((v) => v.id === activeId) ?? null;
 
-  // Open from anywhere (hero "Watch our story", etc.)
+  // Open from anywhere (statement band "Play our story", etc.)
   useEffect(() => {
     return on("rothyawi:video", ({ id }) => {
       const exists = VIDEOS.some((v) => v.id === id);
@@ -42,60 +42,20 @@ export function Videos() {
   const useEmbed = active?.mode === "facebook" && !!embedUrl;
 
   return (
-    <section
-      id="videos"
-      className="relative scroll-mt-24 overflow-hidden bg-gradient-to-b from-deep to-forest pb-8 pt-20 text-cream sm:pt-24"
-    >
-      {/* Floating shapes */}
-      <motion.div
-        className="pointer-events-none absolute left-[6%] top-24 h-24 w-24 rounded-full border border-gold/30"
-        animate={{ y: [0, -18, 0], x: [0, 10, 0] }}
-        transition={{ duration: 12, repeat: Infinity, ease: "easeInOut" }}
-        aria-hidden="true"
-      />
-      <motion.div
-        className="pointer-events-none absolute right-[8%] top-40 h-40 w-40 rounded-[2rem] border border-cream/15 bg-cream/5 backdrop-blur-sm"
-        animate={{ y: [0, 20, 0], rotate: [8, 18, 8] }}
-        transition={{ duration: 16, repeat: Infinity, ease: "easeInOut" }}
-        aria-hidden="true"
-      />
-      <motion.div
-        className="pointer-events-none absolute bottom-24 left-[14%] h-16 w-16 rotate-45 rounded-[1rem] bg-gold/15"
-        animate={{ y: [0, -14, 0], rotate: [45, 60, 45] }}
-        transition={{ duration: 10, repeat: Infinity, ease: "easeInOut" }}
-        aria-hidden="true"
-      />
-      <div className="pointer-events-none absolute -right-24 top-10 h-96 w-96 rounded-full bg-gold/10 blur-3xl" aria-hidden="true" />
-
-      <div className="container-x relative">
-        <div className="mx-auto mb-10 max-w-2xl text-center sm:mb-14">
+    <section id="videos" className="scroll-mt-24 bg-green text-white">
+      <div className="container-x section-pad">
+        <div className="mb-10 max-w-2xl sm:mb-12">
           <motion.p
-            initial={{ opacity: 0, y: 12 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={VIEWPORT_ONCE}
-            transition={{ duration: 0.6, ease: EASE }}
-            className="mb-4 inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.22em] text-gold"
+            {...reveal()}
+            className="inline-flex items-center gap-3 text-xs font-semibold uppercase tracking-[0.18em] text-white"
           >
-            <span className="h-px w-8 bg-gold" aria-hidden="true" />
+            <span className="h-0.5 w-8 bg-gold" aria-hidden="true" />
             Watch
-            <span className="h-px w-8 bg-gold" aria-hidden="true" />
           </motion.p>
-          <motion.h2
-            initial={{ opacity: 0, y: 22 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={VIEWPORT_ONCE}
-            transition={{ duration: 0.7, ease: EASE, delay: 0.05 }}
-            className="fluid-h2 font-medium"
-          >
+          <motion.h2 {...reveal(0.05)} className="fluid-h2 mt-4 font-display text-white">
             {site.videos.heading}
           </motion.h2>
-          <motion.p
-            initial={{ opacity: 0 }}
-            whileInView={{ opacity: 1 }}
-            viewport={VIEWPORT_ONCE}
-            transition={{ duration: 0.7, delay: 0.15 }}
-            className="mt-4 text-base text-cream/80 sm:text-lg"
-          >
+          <motion.p {...reveal(0.1)} className="mt-4 text-base text-white/85 sm:text-lg">
             {site.videos.subheading}
           </motion.p>
         </div>
@@ -115,9 +75,9 @@ export function Videos() {
         labelledBy="video-modal-title"
       >
         {active && (
-          <div className="rounded-b-3xl bg-deep text-cream">
+          <div className="bg-green-dark text-white">
             {/* Player area */}
-            <div className="relative aspect-video w-full overflow-hidden bg-black sm:rounded-t-3xl">
+            <div className="relative aspect-video w-full overflow-hidden bg-green-dark">
               {useFile && active.src ? (
                 <video
                   key={active.id}
@@ -129,7 +89,7 @@ export function Videos() {
                   aria-label={active.title}
                 >
                   <source src={active.src} type="video/mp4" />
-                  <p className="p-6 text-cream">
+                  <p className="p-6 text-white">
                     Your browser cannot play this video.{" "}
                     <a href={active.originalUrl} target="_blank" rel="noopener noreferrer" className="underline">
                       Open it on Facebook
@@ -149,37 +109,28 @@ export function Videos() {
                   referrerPolicy="strict-origin-when-cross-origin"
                 />
               ) : (
-                /* Fallback: poster card that opens the original Facebook link */
-                <div className="relative flex h-full w-full flex-col items-center justify-center gap-4 p-6 text-center">
-                  <div
-                    className="absolute inset-0"
-                    style={{
-                      background:
-                        "radial-gradient(circle at 30% 25%, rgba(184,150,62,0.18), transparent 45%), linear-gradient(135deg, #1f5a36 0%, #123422 100%)",
-                    }}
-                    aria-hidden="true"
-                  />
-                  <span className="relative rounded-2xl bg-white p-2.5 ring-1 ring-gold/30">
+                /* Fallback: opens the original Facebook link */
+                <div className="relative flex h-full w-full flex-col items-center justify-center gap-4 bg-green-dark p-6 text-center">
+                  <span className="grid place-items-center bg-white p-2">
                     <Image
                       src={site.logoWebp}
                       alt=""
-                      width={120}
-                      height={144}
-                      className="h-20 w-auto sm:h-24"
+                      width={110}
+                      height={132}
+                      className="h-16 w-auto sm:h-20"
                     />
                   </span>
-                  <p className="relative max-w-sm text-sm text-cream/85 sm:text-base">
+                  <p className="max-w-sm text-sm text-white/85 sm:text-base">
                     This video is hosted on Facebook. Open it there to watch.
                   </p>
                   <Button
                     href={active.originalUrl}
                     target="_blank"
                     rel="noopener noreferrer"
-                    variant="light"
+                    variant="gold"
                     size="md"
-                    className="relative"
                   >
-                    <Play className="h-4 w-4 fill-forest" aria-hidden="true" />
+                    <Play className="h-4 w-4 fill-current" aria-hidden="true" />
                     Watch on Facebook
                     <ExternalLink className="h-4 w-4" aria-hidden="true" />
                   </Button>
@@ -190,19 +141,19 @@ export function Videos() {
             {/* Caption area */}
             <div className="flex flex-col gap-3 p-5 sm:flex-row sm:items-start sm:justify-between sm:p-6">
               <div>
-                <h3 id="video-modal-title" className="font-display text-xl text-cream sm:text-2xl">
+                <h3 id="video-modal-title" className="font-display text-xl font-bold text-white sm:text-2xl">
                   <PlaceholderText text={active.title} tone="dark" />
                 </h3>
-                <p className="mt-1 text-sm text-cream/70">
+                <p className="mt-1 text-sm text-white/75">
                   <PlaceholderText text={active.caption} tone="dark" />
                 </p>
               </div>
-              <div className="flex shrink-0 flex-wrap items-center gap-6 text-sm">
+              <div className="flex shrink-0 flex-wrap items-center gap-5 text-sm">
                 <a
                   href={active.originalUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center gap-1.5 font-medium text-gold underline-offset-4 hover:underline"
+                  className="inline-flex items-center gap-1.5 font-semibold text-gold underline-offset-4 hover:underline"
                 >
                   Open on Facebook
                   <ExternalLink className="h-4 w-4" aria-hidden="true" />
@@ -211,7 +162,7 @@ export function Videos() {
                   href="/transcript.txt"
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center gap-1.5 font-medium text-cream/80 underline-offset-4 hover:text-gold hover:underline"
+                  className="inline-flex items-center gap-1.5 font-semibold text-white/85 underline-offset-4 hover:text-gold hover:underline"
                 >
                   <FileText className="h-4 w-4" aria-hidden="true" />
                   Read the transcript

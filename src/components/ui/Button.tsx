@@ -4,29 +4,24 @@ import { forwardRef } from "react";
 import type { ButtonHTMLAttributes, AnchorHTMLAttributes, ReactNode } from "react";
 import { cn } from "@/lib/utils";
 
-type Variant = "primary" | "light" | "forest" | "outline-light" | "outline-dark" | "ghost";
+type Variant = "gold" | "green" | "outline-green" | "outline-light" | "ghost";
 type Size = "sm" | "md" | "lg";
 
 const base =
-  "relative inline-flex items-center justify-center gap-2 rounded-full font-sans font-semibold tracking-wide transition-[transform,background-color,color,box-shadow,border-color] duration-300 ease-[var(--ease-brand)] active:scale-[0.97] disabled:opacity-60 disabled:pointer-events-none select-none";
+  "relative inline-flex items-center justify-center gap-2 rounded-[2px] font-sans font-semibold tracking-wide transition-colors duration-300 disabled:opacity-60 disabled:pointer-events-none select-none";
 
 const variants: Record<Variant, string> = {
-  primary:
-    "bg-forest text-white shadow-[0_10px_28px_-16px_rgba(18,52,34,0.5)] hover:bg-deep hover:shadow-[0_14px_32px_-16px_rgba(18,52,34,0.55)]",
-  light:
-    "bg-white text-forest shadow-[0_10px_28px_-16px_rgba(18,52,34,0.45)] hover:bg-gold-soft",
-  forest: "bg-forest text-white hover:bg-deep shadow-[0_10px_28px_-16px_rgba(18,52,34,0.5)]",
-  "outline-light":
-    "border border-cream/50 text-cream hover:bg-cream/10 hover:border-cream backdrop-blur-sm",
-  "outline-dark":
-    "border border-forest/40 text-forest hover:bg-forest hover:text-white",
-  ghost: "text-forest hover:bg-forest/10",
+  gold: "bg-gold text-green-dark hover:bg-green-dark hover:text-white",
+  green: "bg-green text-white hover:bg-green-dark",
+  "outline-green": "border border-green text-green hover:bg-green hover:text-white",
+  "outline-light": "border border-ink/40 text-ink hover:border-green-dark hover:bg-green-dark hover:text-white",
+  ghost: "text-green hover:bg-green/10",
 };
 
 const sizes: Record<Size, string> = {
   sm: "px-4 py-2 text-sm",
   md: "px-6 py-3 text-[0.95rem]",
-  lg: "px-8 py-4 text-base",
+  lg: "px-7 py-3.5 text-base",
 };
 
 interface CommonProps {
@@ -45,7 +40,7 @@ type ButtonAsLink = CommonProps &
 type Props = ButtonAsButton | ButtonAsLink;
 
 export const Button = forwardRef<HTMLButtonElement | HTMLAnchorElement, Props>(function Button(
-  { variant = "primary", size = "md", className, children, ...rest },
+  { variant = "gold", size = "md", className, children, ...rest },
   ref
 ) {
   const classes = cn(base, variants[variant], sizes[size], className);

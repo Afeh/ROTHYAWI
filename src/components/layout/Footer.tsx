@@ -1,56 +1,55 @@
 "use client";
 
 import Image from "next/image";
-import { motion, useReducedMotion } from "framer-motion";
-import { ArrowUp, Facebook, Instagram, Mail } from "lucide-react";
+import { Facebook, Instagram, Mail, MapPin, Phone } from "lucide-react";
 import { site } from "@/content/site";
 import { scrollToTarget } from "@/lib/scroll";
-import { EASE, VIEWPORT_ONCE } from "@/lib/animations";
-import { useMounted } from "@/lib/hooks";
-
-const WORDMARK = "ROTHYAWI".split("");
+import { PhotoPlaceholder } from "@/components/ui/Placeholder";
 
 export function Footer() {
-  const reducedMotion = useReducedMotion();
-  const mounted = useMounted();
-  const reduced = mounted && !!reducedMotion;
   const year = new Date().getFullYear();
 
-  const explore = [
-    ...site.nav,
-    { id: "get-involved", label: "Get Involved" },
-  ];
+  const quickLinks = [...site.nav, { id: "get-involved", label: "Get Involved" }];
 
   return (
-    <footer className="relative overflow-hidden bg-deep text-cream">
-      {/* soft glow */}
-      <div
-        className="pointer-events-none absolute -left-24 top-0 h-96 w-96 rounded-full opacity-25 blur-3xl"
-        style={{ background: "radial-gradient(circle, #1F5A36, transparent 70%)" }}
-        aria-hidden="true"
-      />
+    <footer className="relative overflow-hidden bg-green-dark text-white">
       <div className="container-x relative pt-16 pb-8 sm:pt-20">
-        <div className="grid gap-10 md:grid-cols-[1.2fr_0.8fr_1fr] md:gap-8">
-          {/* Brand */}
+        <div className="grid gap-10 sm:grid-cols-2 lg:grid-cols-[1.3fr_0.8fr_1fr_1fr] lg:gap-8">
+          {/* About */}
           <div>
-            <a href="#hero" onClick={(e) => { e.preventDefault(); scrollToTarget(0); }} className="inline-flex items-center gap-3" aria-label="ROTHYAWI — back to top">
-              <span className="rounded-2xl bg-white p-2 shadow-sm ring-1 ring-gold/30">
-                <Image src={site.logoWebp} alt={site.logoAlt} width={72} height={87} className="h-14 w-auto sm:h-16" />
+            <a
+              href="#hero"
+              onClick={(e) => {
+                e.preventDefault();
+                scrollToTarget(0);
+              }}
+              className="inline-flex items-center gap-3"
+              aria-label="ROTHYAWI — back to top"
+            >
+              <span className="grid h-14 w-14 place-items-center rounded-[2px] bg-white p-1.5">
+                <Image src={site.logoWebp} alt={site.logoAlt} width={56} height={67} className="h-11 w-auto object-contain" />
               </span>
-              <span className="font-display text-2xl tracking-wide">ROTHYAWI</span>
+              <span className="flex flex-col">
+                <span className="font-display text-2xl font-bold leading-none tracking-[0.04em] text-white">
+                  ROTHYAWI
+                </span>
+                <span className="mt-1 max-w-[15rem] text-[0.68rem] font-semibold leading-tight text-white/75">
+                  {site.fullName}
+                </span>
+              </span>
             </a>
-            <p className="mt-4 max-w-sm font-display text-xl italic text-gold sm:text-2xl">{site.footer.tagline}</p>
-            <p className="mt-3 max-w-sm text-sm leading-relaxed text-cream/70">{site.fullName}</p>
-            <p className="mt-1 text-sm text-cream/70">{site.footer.credit}</p>
+            <p className="mt-5 max-w-sm text-sm leading-relaxed text-white/80">
+              {site.about.paragraphs[0]}
+            </p>
           </div>
 
           {/* Quick links */}
           <nav aria-label="Footer">
-            <h2 className="font-sans text-xs font-semibold uppercase tracking-[0.2em] text-gold">
+            <h2 className="font-sans text-xs font-semibold uppercase tracking-[0.18em] text-gold">
               {site.footer.quickLinksTitle}
             </h2>
-            <ul className="mt-4 grid grid-cols-2 gap-x-6 gap-y-2 md:grid-cols-1">
-              {explore.map((item) => (
+            <ul className="mt-4 grid grid-cols-2 gap-x-4 gap-y-2 sm:grid-cols-1">
+              {quickLinks.map((item) => (
                 <li key={item.id}>
                   <a
                     href={`#${item.id}`}
@@ -58,7 +57,7 @@ export function Footer() {
                       e.preventDefault();
                       scrollToTarget(item.id);
                     }}
-                    className="text-sm text-cream/80 underline-offset-4 transition hover:text-gold hover:underline"
+                    className="text-sm text-white/80 underline-offset-4 transition-colors hover:text-gold hover:underline"
                   >
                     {item.label}
                   </a>
@@ -67,101 +66,86 @@ export function Footer() {
             </ul>
           </nav>
 
-          {/* Contact & socials */}
+          {/* Contact */}
           <div>
-            <h2 className="font-sans text-xs font-semibold uppercase tracking-[0.2em] text-gold">
+            <h2 className="font-sans text-xs font-semibold uppercase tracking-[0.18em] text-gold">
               {site.footer.contactTitle}
             </h2>
             <ul className="mt-4 flex flex-col gap-3 text-sm">
               <li>
                 <a
                   href={`mailto:${site.contact.email}`}
-                  className="inline-flex items-center gap-2.5 text-cream/85 underline-offset-4 transition hover:text-gold hover:underline"
+                  className="inline-flex items-start gap-2.5 text-white/85 underline-offset-4 transition-colors hover:text-gold hover:underline"
                 >
-                  <Mail className="h-4 w-4 text-gold" aria-hidden="true" />
+                  <Mail className="mt-0.5 h-4 w-4 shrink-0 text-gold" aria-hidden="true" />
                   {site.contact.email}
                 </a>
               </li>
               <li>
                 <a
+                  href={`tel:${site.contact.phone.replace(/[^+\d]/g, "")}`}
+                  className="inline-flex items-start gap-2.5 text-white/85 underline-offset-4 transition-colors hover:text-gold hover:underline"
+                >
+                  <Phone className="mt-0.5 h-4 w-4 shrink-0 text-gold" aria-hidden="true" />
+                  {site.contact.phone}
+                </a>
+              </li>
+              <li className="flex items-start gap-2.5 text-white/85">
+                <MapPin className="mt-0.5 h-4 w-4 shrink-0 text-gold" aria-hidden="true" />
+                <span>{site.contact.address}</span>
+              </li>
+              <li className="flex flex-wrap items-center gap-4 pt-1">
+                <a
                   href={site.contact.instagramUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center gap-2.5 text-cream/85 underline-offset-4 transition hover:text-gold hover:underline"
+                  className="inline-flex items-center gap-2 text-white/85 underline-offset-4 transition-colors hover:text-gold hover:underline"
                 >
                   <Instagram className="h-4 w-4 text-gold" aria-hidden="true" />
                   {site.contact.instagramHandle}
                 </a>
-              </li>
-              <li>
                 <a
                   href={site.contact.facebookUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center gap-2.5 text-cream/85 underline-offset-4 transition hover:text-gold hover:underline"
+                  className="inline-flex items-center gap-2 text-white/85 underline-offset-4 transition-colors hover:text-gold hover:underline"
                 >
                   <Facebook className="h-4 w-4 text-gold" aria-hidden="true" />
-                  ROTHYAWI on Facebook
+                  Facebook
                 </a>
               </li>
             </ul>
           </div>
-        </div>
 
-        {/* Large animated wordmark (decorative, hidden from screen readers) */}
-        <div className="relative mt-14 overflow-hidden sm:mt-16" aria-hidden="true">
-          <div className="flex justify-between font-display text-[clamp(2.2rem,12.5vw,10.5rem)] font-semibold leading-none tracking-[0.02em] text-cream">
-            {WORDMARK.map((letter, i) => (
-              <motion.span
-                key={`${letter}-${i}`}
-                initial={{ y: reduced ? 0 : "70%", opacity: reduced ? 0.14 : 0 }}
-                whileInView={{ y: "0%", opacity: 0.14 }}
-                viewport={{ once: true, amount: 0.05 }}
-                transition={{ duration: 0.8, ease: EASE, delay: i * 0.06 }}
-                className="inline-block will-change-transform"
-              >
-                {letter}
-              </motion.span>
-            ))}
+          {/* Gallery */}
+          <div>
+            <h2 className="font-sans text-xs font-semibold uppercase tracking-[0.18em] text-gold">
+              {site.footer.galleryTitle}
+            </h2>
+            <div className="mt-4 grid grid-cols-3 gap-2">
+              {Array.from({ length: site.footer.gallerySlots }).map((_, i) => (
+                <div key={i} className="aspect-square">
+                  <PhotoPlaceholder
+                    tone="dark"
+                    label="[PLACEHOLDER: photo]"
+                    showLabel={false}
+                    className="p-1"
+                    iconClassName="h-5 w-5"
+                  />
+                </div>
+              ))}
+            </div>
           </div>
         </div>
 
         {/* Bottom bar */}
-        <div className="mt-8 flex flex-col items-center justify-between gap-4 border-t border-cream/12 pt-6 sm:flex-row">
-          <p className="text-center text-xs text-cream/60 sm:text-left">
+        <div className="mt-12 flex flex-col items-center justify-between gap-3 border-t border-white/15 pt-6 text-center sm:flex-row sm:text-left">
+          <p className="text-xs text-white/70">
             © {year} ROTHYAWI. All rights reserved.
           </p>
-          <p className="text-center text-xs text-cream/60">{site.footer.credit}</p>
-          <button
-            type="button"
-            onClick={() => scrollToTarget(0)}
-            className="group inline-flex items-center gap-2 rounded-full border border-cream/25 px-4 py-2 text-xs font-semibold uppercase tracking-[0.16em] text-cream/80 transition hover:border-gold hover:text-gold"
-          >
-            <HandUpIcon className="h-5 w-5 transition-transform duration-300 group-hover:-translate-y-0.5" />
-            Back to top
-            <ArrowUp className="h-3.5 w-3.5" aria-hidden="true" />
-          </button>
+          <p className="text-xs text-white/70">{site.footer.credit}</p>
         </div>
       </div>
     </footer>
-  );
-}
-
-function HandUpIcon({ className }: { className?: string }) {
-  return (
-    <svg
-      viewBox="0 0 24 24"
-      className={className}
-      fill="none"
-      stroke="currentColor"
-      strokeWidth="1.7"
-      strokeLinecap="round"
-      strokeLinejoin="round"
-      aria-hidden="true"
-    >
-      <path d="M9 11V5.5a1.5 1.5 0 0 1 3 0V10" />
-      <path d="M12 10V4.5a1.5 1.5 0 0 1 3 0V10" />
-      <path d="M15 10V6.5a1.5 1.5 0 0 1 3 0V13c0 4.4-2.7 7.5-6.8 7.5-2.5 0-4.3-1.3-5.5-3.5L4 13.4a1.6 1.6 0 0 1 2.7-1.7L9 14" />
-    </svg>
   );
 }

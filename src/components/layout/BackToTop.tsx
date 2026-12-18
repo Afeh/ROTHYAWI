@@ -6,12 +6,12 @@ import { ArrowUp } from "lucide-react";
 import { scrollToTarget } from "@/lib/scroll";
 import { EASE } from "@/lib/animations";
 
-/** Appears after the hero, scrolls back to the top. */
+/** Small square gold button after 300px of scroll. */
 export function BackToTop() {
   const [show, setShow] = useState(false);
 
   useEffect(() => {
-    const onScroll = () => setShow(window.scrollY > window.innerHeight * 0.9);
+    const onScroll = () => setShow(window.scrollY > 300);
     onScroll();
     window.addEventListener("scroll", onScroll, { passive: true });
     return () => window.removeEventListener("scroll", onScroll);
@@ -24,13 +24,11 @@ export function BackToTop() {
           type="button"
           onClick={() => scrollToTarget(0)}
           aria-label="Back to top"
-          initial={{ opacity: 0, y: 16, scale: 0.9 }}
-          animate={{ opacity: 1, y: 0, scale: 1 }}
-          exit={{ opacity: 0, y: 16, scale: 0.9 }}
-          transition={{ duration: 0.35, ease: EASE }}
-          whileHover={{ y: -3 }}
-          whileTap={{ scale: 0.94 }}
-          className="fixed bottom-5 right-5 z-[60] grid h-12 w-12 place-items-center rounded-full bg-forest text-white shadow-[0_10px_28px_-12px_rgba(18,52,34,0.55)] ring-2 ring-white"
+          initial={{ opacity: 0 }}
+          animate={{ opacity: 1 }}
+          exit={{ opacity: 0 }}
+          transition={{ duration: 0.25, ease: EASE }}
+          className="fixed bottom-5 right-5 z-[60] grid h-11 w-11 place-items-center rounded-[2px] bg-gold text-green-dark shadow-[0_8px_24px_rgba(0,0,0,0.18)] transition-colors duration-300 hover:bg-green-dark hover:text-white"
         >
           <ArrowUp className="h-5 w-5" aria-hidden="true" />
         </motion.button>

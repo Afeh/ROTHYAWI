@@ -2,43 +2,31 @@
 
 import { useCallback, useEffect, useRef, useState } from "react";
 import Image from "next/image";
-import { motion } from "framer-motion";
-import { Menu, Heart } from "lucide-react";
+import Link from "next/link";
+import { AnimatePresence, motion } from "framer-motion";
+import { Heart, Instagram, Mail, MapPin, Menu, Phone, X } from "lucide-react";
 import { site } from "@/content/site";
 import { cn } from "@/lib/utils";
 import { emit } from "@/lib/bus";
-import { scrollToTarget } from "@/lib/scroll";
-import { MobileMenu } from "./MobileMenu";
+import { scrollToTarget, getLenis } from "@/lib/scroll";
+import { EASE } from "@/lib/animations";
 
 const SECTION_IDS = ["hero", ...site.nav.map((n) => n.id), "get-involved"];
 
 export function Navbar() {
   const [scrolled, setScrolled] = useState(false);
-  const [hidden, setHidden] = useState(false);
   const [active, setActive] = useState("hero");
   const [menuOpen, setMenuOpen] = useState(false);
-  const lastY = useRef(0);
+  const panelRef = useRef<HTMLDivElement>(null);
 
   const closeMenu = useCallback(() => setMenuOpen(false), []);
 
-  // Scroll: compact after leaving the top, hide on scroll down, reveal on scroll up.
+  // Sticky shadow after scrolling.
   useEffect(() => {
-    lastY.current = window.scrollY;
     let raf = 0;
     const update = () => {
       raf = 0;
-      const y = window.scrollY;
-      const goingDown = y > lastY.current + 4;
-      const goingUp = y < lastY.current - 4;
-      setScrolled(y > 28);
-      if (y < 140) {
-        setHidden(false);
-      } else if (goingDown) {
-        setHidden(true);
-      } else if (goingUp) {
-        setHidden(false);
-      }
-      lastY.current = y;
+      setScrolled(window.scrollY > 12);
     };
     const onScroll = () => {
       if (!raf) raf = requestAnimationFrame(update);
@@ -65,66 +53,146 @@ export function Navbar() {
           else visible.delete(entry.target.id);
         }
         if (visible.size === 0) return;
-        // Pick the section closest to the middle band.
         const current = Array.from(visible.entries()).sort((a, b) => b[1] - a[1])[0][0];
         setActive(current);
       },
-      { rootMargin: "-40% 0px -55% 0px", threshold: 0 }
+      { rootMargin: "-35% 0px -55% 0px", threshold: 0 }
     );
     elements.forEach((el) => observer.observe(el));
     return () => observer.disconnect();
   }, []);
 
-  const onDark = !scrolled && !menuOpen;
-  const textColor = onDark ? "text-cream" : "text-ink";
+  // Mobile menu: lock scroll, Esc to close, close at desktop width.
+  useEffect(() => {
+    if (!menuOpen) return;
+    const lenis = getLenis();
+    lenis?.stop();
+    document.body.style.overflow = "hidden";
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === "Escape") closeMenu();
+    };
+    const onResize = () => {
+      if (window.innerWidth >= 1024) closeMenu();
+    };
+    document.addEventListener("keydown", onKey);
+    window.addEventListener("resize", onResize);
+    return () => {
+      document.removeEventListener("keydown", onKey);
+      window.removeEventListener("resize", onResize);
+      document.body.style.overflow = "";
+      lenis?.start();
+    };
+  }, [menuOpen, closeMenu]);
 
   const handleNav = (id: string) => (e: React.MouseEvent<HTMLAnchorElement>) => {
     e.preventDefault();
-    scrollToTarget(id);
+    if (menuOpen) {
+      closeMenu();
+      window.setTimeout(() => scrollToTarget(id), 60);
+    } else {
+      scrollToTarget(id);
+    }
+  };
+
+  const donate = (e: React.MouseEvent<HTMLAnchorElement>) => {
+    e.preventDefault();
+    emit("rothyawi:tab", { id: "donate" });
+    if (menuOpen) {
+      closeMenu();
+      window.setTimeout(() => scrollToTarget("get-involved"), 60);
+    } else {
+      scrollToTarget("get-involved");
+    }
+  };
+
+  const volunteer = (e: React.MouseEvent<HTMLAnchorElement>) => {
+    e.preventDefault();
+    emit("rothyawi:tab", { id: "volunteer" });
+    if (menuOpen) {
+      closeMenu();
+      window.setTimeout(() => scrollToTarget("get-involved"), 60);
+    } else {
+      scrollToTarget("get-involved");
+    }
   };
 
   return (
     <>
+      {/* Top bar — desktop only */}
+      <div className="hidden bg-green-dark text-white lg:block">
+        <div className="container-x flex items-center justify-between gap-6 py-2 text-xs">
+          <div className="flex items-center gap-5">
+            <a
+              href={`mailto:${site.contact.email}`}
+              className="inline-flex items-center gap-1.5 text-white/85 transition-colors hover:text-gold"
+            >
+              <Mail className="h-3.5 w-3.5 text-gold" aria-hidden="true" />
+              {site.contact.email}
+            </a>
+            <a
+              href={site.contact.instagramUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-1.5 text-white/85 transition-colors hover:text-gold"
+            >
+              <Instagram className="h-3.5 w-3.5 text-gold" aria-hidden="true" />
+              {site.contact.instagramHandle}
+            </a>
+            <a
+              href={`tel:${site.contact.phone.replace(/[^+\d]/g, "")}`}
+              className="inline-flex items-center gap-1.5 text-white/85 transition-colors hover:text-gold"
+            >
+              <Phone className="h-3.5 w-3.5 text-gold" aria-hidden="true" />
+              {site.contact.phone}
+            </a>
+          </div>
+          <a
+            href="#contact"
+            onClick={handleNav("contact")}
+            className="inline-flex items-center gap-1.5 truncate text-white/85 transition-colors hover:text-gold"
+          >
+            <MapPin className="h-3.5 w-3.5 shrink-0 text-gold" aria-hidden="true" />
+            <span className="truncate">{site.contact.address}</span>
+          </a>
+        </div>
+      </div>
+
       <header
         className={cn(
-          "fixed inset-x-0 top-0 z-[80] transition-[transform,background-color,box-shadow,backdrop-filter] duration-500 ease-[var(--ease-brand)]",
+          "sticky top-0 z-[80] border-b bg-white transition-shadow duration-300",
           scrolled || menuOpen
-            ? "glass border-b border-ink/10 shadow-[0_10px_30px_-22px_rgba(22,33,15,0.55)]"
-            : "bg-transparent",
-          hidden && !menuOpen ? "-translate-y-full" : "translate-y-0"
+            ? "border-ink/10 shadow-[0_4px_24px_rgba(0,0,0,0.07)]"
+            : "border-transparent"
         )}
       >
-        <div
-          className={cn(
-            "container-x flex items-center justify-between gap-4 transition-[padding] duration-500 ease-[var(--ease-brand)]",
-            scrolled ? "py-2" : "py-3.5 lg:py-4"
-          )}
-        >
-          <a
+        <div className="container-x flex items-center justify-between gap-4 py-3">
+          <Link
             href="#hero"
             onClick={handleNav("hero")}
-            className="flex shrink-0 items-center gap-2.5"
+            className="flex min-w-0 items-center gap-3"
             aria-label="ROTHYAWI — home"
           >
-            <span className="shrink-0 rounded-xl bg-white p-1 shadow-sm ring-1 ring-gold/30">
+            <span className="grid h-11 w-11 shrink-0 place-items-center rounded-[2px] bg-white ring-1 ring-ink/10">
               <Image
                 src={site.logoWebp}
                 alt=""
-                width={56}
-                height={67}
+                width={44}
+                height={53}
                 priority
-                className={cn(
-                  "w-auto transition-[height] duration-500 ease-[var(--ease-brand)]",
-                  scrolled ? "h-8" : "h-10 lg:h-11"
-                )}
+                className="h-10 w-auto object-contain"
               />
             </span>
-            <span className={cn("font-display text-lg leading-none tracking-wide transition-colors lg:text-xl", textColor)}>
-              ROTHYAWI
+            <span className="flex min-w-0 flex-col">
+              <span className="font-display text-xl font-bold leading-none tracking-[0.04em] text-green-dark">
+                ROTHYAWI
+              </span>
+              <span className="mt-1 hidden max-w-[13rem] text-[0.62rem] font-semibold leading-[1.2] tracking-[0.02em] text-muted sm:block">
+                {site.fullName}
+              </span>
             </span>
-          </a>
+          </Link>
 
-          <nav aria-label="Primary" className="hidden items-center gap-0.5 lg:flex">
+          <nav aria-label="Primary" className="hidden items-center gap-1 lg:flex">
             {site.nav.map((item) => {
               const isActive = active === item.id;
               return (
@@ -134,22 +202,15 @@ export function Navbar() {
                   onClick={handleNav(item.id)}
                   aria-current={isActive ? "location" : undefined}
                   className={cn(
-                    "relative rounded-full px-3 py-2 text-[0.82rem] font-medium tracking-wide transition-colors xl:px-3.5 xl:text-[0.86rem]",
-                    onDark
-                      ? isActive
-                        ? "text-white"
-                        : "text-cream/85 hover:text-cream"
-                      : isActive
-                        ? "text-forest"
-                        : "text-ink/70 hover:text-forest"
+                    "relative px-3 py-2 text-sm font-semibold transition-colors duration-300",
+                    isActive ? "text-green" : "text-ink hover:text-green"
                   )}
                 >
                   {item.label}
                   {isActive && (
-                    <motion.span
-                      layoutId="nav-active-dot"
-                      className="absolute inset-x-3 -bottom-0.5 h-[2px] rounded-full bg-gold"
-                      transition={{ type: "spring", stiffness: 400, damping: 32 }}
+                    <span
+                      className="absolute inset-x-3 bottom-0 h-[2px] bg-gold"
+                      aria-hidden="true"
                     />
                   )}
                 </a>
@@ -160,40 +221,95 @@ export function Navbar() {
           <div className="flex items-center gap-2">
             <a
               href="#get-involved"
-              onClick={(e) => {
-                e.preventDefault();
-                emit("rothyawi:tab", { id: "donate" });
-                scrollToTarget("get-involved");
-              }}
-              className={cn(
-                "inline-flex items-center gap-1.5 rounded-full px-4 py-2 text-sm font-semibold shadow-[0_8px_20px_-14px_rgba(18,52,34,0.5)] transition-[background-color,color,transform,box-shadow] duration-300 hover:shadow-[0_10px_24px_-14px_rgba(18,52,34,0.55)] active:scale-95 sm:px-5 sm:py-2.5",
-                onDark ? "bg-white text-forest hover:bg-gold-soft" : "bg-forest text-white hover:bg-deep"
-              )}
+              onClick={donate}
+              className="inline-flex items-center gap-1.5 rounded-[2px] bg-gold px-4 py-2.5 text-sm font-semibold text-green-dark transition-colors duration-300 hover:bg-green-dark hover:text-white sm:px-5"
             >
               <Heart className="h-4 w-4" aria-hidden="true" />
               Donate
             </a>
             <button
               type="button"
-              onClick={() => setMenuOpen(true)}
-              aria-label="Open menu"
-              aria-haspopup="dialog"
+              onClick={() => setMenuOpen((v) => !v)}
+              aria-label={menuOpen ? "Close menu" : "Open menu"}
+              aria-haspopup="true"
               aria-expanded={menuOpen}
               aria-controls="mobile-menu"
-              className={cn(
-                "grid h-10 w-10 place-items-center rounded-full border transition-colors lg:hidden",
-                onDark
-                  ? "border-cream/30 text-cream hover:bg-cream/10"
-                  : "border-ink/20 text-ink hover:bg-ink/5"
-              )}
+              className="grid h-10 w-10 place-items-center rounded-[2px] border border-ink/20 text-ink transition-colors hover:bg-ink/5 lg:hidden"
             >
-              <Menu className="h-5 w-5" aria-hidden="true" />
+              {menuOpen ? (
+                <X className="h-5 w-5" aria-hidden="true" />
+              ) : (
+                <Menu className="h-5 w-5" aria-hidden="true" />
+              )}
             </button>
           </div>
         </div>
-      </header>
 
-      <MobileMenu open={menuOpen} onClose={closeMenu} active={active} />
+        {/* Simple slide-down mobile menu */}
+        <AnimatePresence initial={false}>
+          {menuOpen && (
+            <motion.div
+              ref={panelRef}
+              id="mobile-menu"
+              initial={{ height: 0, opacity: 0 }}
+              animate={{ height: "auto", opacity: 1 }}
+              exit={{ height: 0, opacity: 0 }}
+              transition={{ duration: 0.3, ease: EASE }}
+              className="overflow-hidden border-t border-ink/10 bg-white lg:hidden"
+            >
+              <nav aria-label="Mobile" className="container-x flex max-h-[calc(100dvh-8rem)] flex-col overflow-y-auto py-4">
+                <ul className="flex flex-col">
+                  {[{ id: "hero", label: "Home" }, ...site.nav].map((link) => {
+                    const isActive = active === link.id;
+                    return (
+                      <li key={link.id}>
+                        <a
+                          href={`#${link.id}`}
+                          onClick={handleNav(link.id)}
+                          aria-current={isActive ? "location" : undefined}
+                          className={cn(
+                            "flex items-center justify-between border-b border-ink/10 py-3 font-display text-lg font-semibold transition-colors",
+                            isActive ? "text-green" : "text-ink hover:text-green"
+                          )}
+                        >
+                          {link.label}
+                          {isActive && <span className="h-[2px] w-6 bg-gold" aria-hidden="true" />}
+                        </a>
+                      </li>
+                    );
+                  })}
+                </ul>
+                <div className="mt-5 flex flex-col gap-3 xs:flex-row">
+                  <a
+                    href="#get-involved"
+                    onClick={donate}
+                    className="inline-flex flex-1 items-center justify-center rounded-[2px] bg-gold px-5 py-3 text-sm font-semibold text-green-dark transition-colors hover:bg-green-dark hover:text-white"
+                  >
+                    Donate Now
+                  </a>
+                  <a
+                    href="#get-involved"
+                    onClick={volunteer}
+                    className="inline-flex flex-1 items-center justify-center rounded-[2px] bg-green px-5 py-3 text-sm font-semibold text-white transition-colors hover:bg-green-dark"
+                  >
+                    Get Involved
+                  </a>
+                </div>
+                <div className="mt-5 flex flex-col gap-2 text-sm text-muted">
+                  <a href={`mailto:${site.contact.email}`} className="inline-flex items-center gap-2 hover:text-green">
+                    <Mail className="h-4 w-4 text-gold" aria-hidden="true" />
+                    {site.contact.email}
+                  </a>
+                  <a href={`tel:${site.contact.phone.replace(/[^+\d]/g, "")}`} className="inline-flex items-center gap-2 hover:text-green">
+                    <Phone className="h-4 w-4 text-gold" aria-hidden="true" />
+                    {site.contact.phone}
+                  </a>
+                </div>
+              </nav>
+            </motion.div>
+          )}
+        </AnimatePresence>
+      </header>
     </>
   );
 }

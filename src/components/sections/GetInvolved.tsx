@@ -1,14 +1,13 @@
 "use client";
 
 import { useCallback, useEffect, useRef, useState } from "react";
+import Image from "next/image";
 import { AnimatePresence, motion } from "framer-motion";
 import { useForm, type UseFormRegisterReturn } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { Check, Copy, Heart, HandHeart, Handshake, Loader2, Send } from "lucide-react";
-import Image from "next/image";
 import { site } from "@/content/site";
 import { Button } from "@/components/ui/Button";
-import { MagneticButton } from "@/components/ui/MagneticButton";
 import { Modal } from "@/components/ui/Modal";
 import { Field, Input, Select, Textarea } from "@/components/ui/Field";
 import { PlaceholderText } from "@/components/ui/Placeholder";
@@ -20,7 +19,7 @@ import {
   type PartnerValues,
   type VolunteerValues,
 } from "@/lib/validation";
-import { fireConfetti, submitToApi } from "@/lib/forms";
+import { submitToApi } from "@/lib/forms";
 import { on } from "@/lib/bus";
 import { EASE } from "@/lib/animations";
 import { copyText } from "@/lib/utils";
@@ -63,103 +62,57 @@ export function GetInvolved() {
   };
 
   return (
-    <section
-      id="get-involved"
-      className="relative scroll-mt-24 overflow-hidden bg-gradient-to-b from-paper via-mist to-paper py-20 text-ink sm:py-24"
-    >
-      <div
-        className="pointer-events-none absolute -right-32 top-10 h-96 w-96 rounded-full opacity-20 blur-3xl"
-        style={{ background: "radial-gradient(circle, #B8963E, transparent 70%)" }}
-        aria-hidden="true"
-      />
-      <div className="container-x relative">
-        <div className="mx-auto mb-9 max-w-2xl text-center">
-          <motion.p
-            initial={{ opacity: 0, y: 12 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true, amount: 0.4 }}
-            transition={{ duration: 0.6, ease: EASE }}
-            className="mb-4 inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.22em] text-forest"
-          >
-            <span className="h-px w-8 bg-gold" aria-hidden="true" />
+    <section id="get-involved" className="scroll-mt-24 bg-cream text-ink">
+      <div className="container-x section-pad">
+        <div className="mb-9 max-w-2xl">
+          <p className="inline-flex items-center gap-3 text-xs font-semibold uppercase tracking-[0.18em] text-green">
+            <span className="h-0.5 w-8 bg-gold" aria-hidden="true" />
             Join the movement
-            <span className="h-px w-8 bg-gold" aria-hidden="true" />
-          </motion.p>
-          <motion.h2
-            initial={{ opacity: 0, y: 22 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true, amount: 0.4 }}
-            transition={{ duration: 0.7, ease: EASE, delay: 0.05 }}
-            className="fluid-h2 font-medium"
-          >
-            {site.getInvolved.heading}
-          </motion.h2>
-          <motion.p
-            initial={{ opacity: 0 }}
-            whileInView={{ opacity: 1 }}
-            viewport={{ once: true, amount: 0.4 }}
-            transition={{ duration: 0.7, delay: 0.15 }}
-            className="mt-4 text-base text-ink/70 sm:text-lg"
-          >
-            {site.getInvolved.intro}
-          </motion.p>
+          </p>
+          <h2 className="fluid-h2 mt-4 font-display text-green-dark">{site.getInvolved.heading}</h2>
+          <p className="mt-4 text-base leading-[1.7] text-ink/75 sm:text-lg">{site.getInvolved.intro}</p>
         </div>
 
         {/* Tabs */}
-        <div className="mb-8 flex justify-center">
-          <div
-            role="tablist"
-            aria-label="Ways to get involved"
-            className="no-scrollbar relative flex max-w-full gap-1 overflow-x-auto rounded-full border border-ink/10 bg-white/80 p-1.5 shadow-[0_16px_40px_-30px_rgba(22,33,15,0.5)] backdrop-blur"
-          >
-            {TABS.map((t, i) => {
-              const active = tab === t.id;
-              return (
-                <button
-                  key={t.id}
-                  ref={(el) => {
-                    tabRefs.current[i] = el;
-                  }}
-                  type="button"
-                  role="tab"
-                  id={`gi-tab-${t.id}`}
-                  aria-selected={active}
-                  aria-controls={`gi-panel-${t.id}`}
-                  tabIndex={active ? 0 : -1}
-                  onClick={() => selectTab(t.id as TabId)}
-                  onKeyDown={(e) => onTabKeyDown(e, i)}
-                  className={`relative shrink-0 rounded-full px-4 py-2.5 text-sm font-semibold transition-colors duration-300 sm:px-6 ${
-                    active ? "text-cream" : "text-ink/70 hover:text-forest"
-                  }`}
-                >
-                  {active && (
-                    <motion.span
-                      layoutId="gi-tab-indicator"
-                      className="absolute inset-0 rounded-full bg-forest"
-                      transition={{ type: "spring", stiffness: 380, damping: 32 }}
-                      aria-hidden="true"
-                    />
-                  )}
-                  <span className="relative z-10">{t.label}</span>
-                </button>
-              );
-            })}
-          </div>
+        <div
+          role="tablist"
+          aria-label="Ways to get involved"
+          className="no-scrollbar mb-8 inline-flex max-w-full overflow-x-auto border border-ink/15 bg-white"
+        >
+          {TABS.map((t, i) => {
+            const active = tab === t.id;
+            return (
+              <button
+                key={t.id}
+                ref={(el) => {
+                  tabRefs.current[i] = el;
+                }}
+                type="button"
+                role="tab"
+                id={`gi-tab-${t.id}`}
+                aria-selected={active}
+                aria-controls={`gi-panel-${t.id}`}
+                tabIndex={active ? 0 : -1}
+                onClick={() => selectTab(t.id as TabId)}
+                onKeyDown={(e) => onTabKeyDown(e, i)}
+                className={`shrink-0 border-r border-ink/15 px-4 py-2.5 text-sm font-semibold transition-colors duration-300 last:border-r-0 sm:px-6 ${
+                  active ? "bg-green text-white" : "text-ink hover:bg-cream"
+                }`}
+              >
+                {t.label}
+              </button>
+            );
+          })}
         </div>
 
-        <div
-          id={`gi-panel-${tab}`}
-          role="tabpanel"
-          aria-labelledby={`gi-tab-${tab}`}
-          className="relative"
-        >
+        <div id={`gi-panel-${tab}`} role="tabpanel" aria-labelledby={`gi-tab-${tab}`} className="relative">
           <AnimatePresence mode="wait" initial={false}>
             <motion.div
               key={tab}
-              initial={{ opacity: 0, y: 14 }}
+              initial={{ opacity: 0, y: 8 }}
               animate={{ opacity: 1, y: 0 }}
-              exit={{ opacity: 0, y: -10 }}
-              transition={{ duration: 0.3, ease: EASE }}
+              exit={{ opacity: 0 }}
+              transition={{ duration: 0.25, ease: EASE }}
             >
               {tab === "donate" && <DonatePanel onToast={showToast} />}
               {tab === "volunteer" && <VolunteerForm onToast={showToast} />}
@@ -229,16 +182,18 @@ function DonatePanel({ onToast }: { onToast: (tone: ToastState["tone"], title: s
 
   return (
     <>
-      <div className="mx-auto grid max-w-5xl overflow-hidden rounded-[2rem] border border-ink/10 bg-white shadow-[0_40px_80px_-55px_rgba(22,33,15,0.6)] lg:grid-cols-[1.1fr_0.9fr]">
+      <div className="grid overflow-hidden border border-ink/10 bg-white shadow-[0_0_30px_rgba(0,0,0,0.05)] lg:grid-cols-[1.1fr_0.9fr]">
         {/* Form side */}
         <div className="p-6 xs:p-8 sm:p-10">
-          <h3 className="font-display text-[clamp(1.7rem,3.2vw,2.5rem)] leading-tight text-ink">{donate.copy}</h3>
+          <h3 className="font-display text-[clamp(1.6rem,3vw,2.35rem)] font-bold leading-tight text-green-dark">
+            {donate.copy}
+          </h3>
 
-          {/* Frequency toggle */}
+          {/* Frequency joined button group */}
           <div className="mt-7">
-            <p className="mb-2 text-sm font-medium text-ink/70">Frequency</p>
-            <div className="inline-flex rounded-full border border-ink/10 bg-paper p-1" role="group" aria-label="Donation frequency">
-              {donate.frequencies.map((f) => {
+            <p className="mb-2 text-sm font-semibold text-ink">Frequency</p>
+            <div className="inline-flex border border-ink/20" role="group" aria-label="Donation frequency">
+              {donate.frequencies.map((f, i) => {
                 const active = frequency === f.id;
                 return (
                   <button
@@ -246,147 +201,112 @@ function DonatePanel({ onToast }: { onToast: (tone: ToastState["tone"], title: s
                     type="button"
                     aria-pressed={active}
                     onClick={() => setFrequency(f.id)}
-                    className={`relative rounded-full px-5 py-2 text-sm font-semibold transition-colors duration-300 ${
-                      active ? "text-cream" : "text-ink/65 hover:text-forest"
-                    }`}
+                    className={`px-5 py-2 text-sm font-semibold transition-colors duration-200 ${
+                      i > 0 ? "border-l border-ink/20" : ""
+                    } ${active ? "bg-green text-white" : "bg-white text-ink hover:bg-cream"}`}
                   >
-                    {active && (
-                      <motion.span
-                        layoutId="gi-freq-indicator"
-                        className="absolute inset-0 rounded-full bg-forest"
-                        transition={{ type: "spring", stiffness: 420, damping: 32 }}
-                        aria-hidden="true"
-                      />
-                    )}
-                    <span className="relative z-10">{f.label}</span>
+                    {f.label}
                   </button>
                 );
               })}
             </div>
           </div>
 
-          {/* Amount chips */}
+          {/* Amount joined button group */}
           <div className={`mt-6 ${chipError ? "animate-shake" : ""}`}>
-            <p id="amount-label" className="mb-2 text-sm font-medium text-ink/70">
+            <p id="amount-label" className="mb-2 text-sm font-semibold text-ink">
               Amount
             </p>
-            <div className="flex flex-wrap gap-2.5" role="group" aria-labelledby="amount-label">
-              {donate.amounts.map((a) => {
+            <div className="flex w-full max-w-md border border-ink/20" role="group" aria-labelledby="amount-label">
+              {donate.amounts.map((a, i) => {
                 const active = selectedLabel === a.label;
                 return (
-                  <motion.button
+                  <button
                     key={a.label}
                     type="button"
                     aria-pressed={active}
                     onClick={() => setSelectedLabel(a.label)}
-                    whileTap={{ scale: 0.94 }}
-                    animate={{ scale: active ? 1.05 : 1 }}
-                    transition={{ type: "spring", stiffness: 480, damping: 22 }}
-                    className={`rounded-full border px-5 py-2.5 text-sm font-semibold transition-colors duration-200 ${
-                      active
-                        ? "border-forest bg-forest text-white"
-                        : "border-ink/15 bg-paper text-ink/80 hover:border-forest/50 hover:text-forest"
-                    }`}
+                    className={`flex-1 px-2 py-2.5 text-xs font-semibold transition-colors duration-200 sm:px-4 sm:text-sm ${
+                      i > 0 ? "border-l border-ink/20" : ""
+                    } ${active ? "bg-green text-white" : "bg-white text-ink hover:bg-cream"}`}
                   >
                     {a.label}
-                  </motion.button>
+                  </button>
                 );
               })}
             </div>
 
-            <AnimatePresence initial={false}>
-              {isCustom && (
-                <motion.div
-                  initial={{ opacity: 0, height: 0 }}
-                  animate={{ opacity: 1, height: "auto" }}
-                  exit={{ opacity: 0, height: 0 }}
-                  transition={{ duration: 0.3, ease: EASE }}
-                  className="overflow-hidden"
-                >
-                  <div className="mt-3 flex items-center gap-2 rounded-xl border border-ink/15 bg-paper px-4 py-1 focus-within:border-forest focus-within:ring-2 focus-within:ring-forest/25">
-                    <span className="font-semibold text-ink/60" aria-hidden="true">
-                      ₦
-                    </span>
-                    <label htmlFor="custom-amount" className="sr-only">
-                      Custom amount in naira
-                    </label>
-                    <input
-                      id="custom-amount"
-                      type="number"
-                      inputMode="numeric"
-                      min={100}
-                      step={100}
-                      placeholder="Enter amount"
-                      value={customValue}
-                      onChange={(e) => setCustomValue(e.target.value)}
-                      className="w-full bg-transparent py-2.5 font-sans text-[0.95rem] text-ink outline-none placeholder:text-ink/40"
-                    />
-                  </div>
-                </motion.div>
-              )}
-            </AnimatePresence>
+            {isCustom && (
+              <div className="mt-3 flex max-w-xs items-center border border-ink/20 bg-white px-4 focus-within:border-green focus-within:ring-2 focus-within:ring-green/20">
+                <span className="font-semibold text-muted" aria-hidden="true">
+                  ₦
+                </span>
+                <label htmlFor="custom-amount" className="sr-only">
+                  Custom amount in naira
+                </label>
+                <input
+                  id="custom-amount"
+                  type="number"
+                  inputMode="numeric"
+                  min={100}
+                  step={100}
+                  placeholder="Enter amount"
+                  value={customValue}
+                  onChange={(e) => setCustomValue(e.target.value)}
+                  className="w-full bg-transparent py-2.5 font-sans text-[0.95rem] text-ink outline-none placeholder:text-muted"
+                />
+              </div>
+            )}
             {chipError && (
-              <p role="alert" className="mt-2 text-xs font-medium text-red-700">
+              <p role="alert" className="mt-2 text-xs font-semibold text-ink underline decoration-gold decoration-2 underline-offset-2">
                 Please choose an amount, or enter a custom amount.
               </p>
             )}
           </div>
 
-          <MagneticButton className="mt-7 w-full sm:w-auto">
-            <Button size="lg" onClick={handleContinue} className="w-full sm:w-auto">
+          <div className="mt-7">
+            <Button variant="gold" size="lg" onClick={handleContinue} className="w-full sm:w-auto">
               <Heart className="h-4 w-4" aria-hidden="true" />
               {donate.button}
             </Button>
-          </MagneticButton>
+          </div>
 
-          <p className="mt-4 text-xs text-ink/55">
+          <p className="mt-4 text-xs text-muted">
             {frequencyLabel} donation · {valid ? summaryAmount : "amount not set"}
           </p>
-          <p className="mt-2 text-xs text-ink/55">{site.forms.privacy}</p>
+          <p className="mt-2 text-xs text-muted">{site.forms.privacy}</p>
         </div>
 
-        {/* Brand side */}
-        <div className="relative flex min-h-[260px] flex-col justify-between overflow-hidden bg-gradient-to-br from-forest to-deep p-8 text-cream sm:p-10">
-          <div
-            className="pointer-events-none absolute -right-16 -top-16 h-64 w-64 rounded-full"
-            style={{ background: "radial-gradient(circle, rgba(184,150,62,0.16), transparent 65%)" }}
-            aria-hidden="true"
-          />
-          <div
-            className="pointer-events-none absolute inset-0 opacity-[0.06]"
-            style={{
-              backgroundImage: "repeating-linear-gradient(45deg, transparent 0 18px, #FFFFFF 18px 19px)",
-            }}
-            aria-hidden="true"
-          />
-          <span className="relative self-start rounded-2xl bg-white p-2.5 ring-1 ring-gold/30">
-            <Image src={site.logoWebp} alt={site.logoAlt} width={110} height={132} className="h-24 w-auto sm:h-28" />
+        {/* Brand side — flat green */}
+        <div className="flex flex-col justify-between gap-8 bg-green p-8 text-white sm:p-10">
+          <span className="grid h-24 w-24 place-items-center self-start bg-white p-2">
+            <Image src={site.logoWebp} alt={site.logoAlt} width={88} height={104} className="h-20 w-auto object-contain" />
           </span>
-          <div className="relative mt-8">
-            <p className="font-display text-2xl italic leading-snug sm:text-3xl">{site.tagline}</p>
-            <p className="mt-3 text-sm text-cream/70">{site.fullName}</p>
+          <div>
+            <p className="font-display text-2xl font-bold leading-snug sm:text-3xl">{site.tagline}</p>
+            <p className="mt-3 text-sm text-white/80">{site.fullName}</p>
           </div>
         </div>
       </div>
 
       {/* Bank details modal */}
       <Modal open={modalOpen} onClose={() => setModalOpen(false)} labelledBy="donate-modal-title">
-        <div className="p-6 pt-0 sm:p-8 sm:pt-0">
-          <h3 id="donate-modal-title" className="pr-12 font-display text-2xl text-ink sm:text-3xl">
+        <div className="p-6 sm:p-8">
+          <h3 id="donate-modal-title" className="pr-12 font-display text-2xl font-bold text-green-dark sm:text-3xl">
             {donate.modalTitle}
           </h3>
-          <p className="mt-1 text-sm text-ink/70">
-            {frequencyLabel} · <span className="font-semibold text-forest">{valid ? summaryAmount : "—"}</span>
+          <p className="mt-1 text-sm text-muted">
+            {frequencyLabel} · <span className="font-semibold text-green">{valid ? summaryAmount : "—"}</span>
           </p>
 
-          <dl className="mt-6 divide-y divide-ink/10 rounded-2xl border border-ink/10 bg-paper">
+          <dl className="mt-6 divide-y divide-ink/10 border border-ink/15 bg-white">
             {[
               { label: "Bank name", value: donate.bank.bankName },
               { label: "Account name", value: donate.bank.accountName },
               { label: "Account number", value: donate.bank.accountNumber },
             ].map((row) => (
               <div key={row.label} className="flex items-center justify-between gap-3 px-4 py-3">
-                <dt className="text-sm text-ink/60">{row.label}</dt>
+                <dt className="text-sm text-muted">{row.label}</dt>
                 <dd className="text-right text-sm font-semibold text-ink">
                   <PlaceholderText text={row.value} />
                 </dd>
@@ -394,46 +314,20 @@ function DonatePanel({ onToast }: { onToast: (tone: ToastState["tone"], title: s
             ))}
           </dl>
 
-          <p className="mt-4 text-xs leading-relaxed text-ink/65">
+          <p className="mt-4 text-xs leading-relaxed text-muted">
             <PlaceholderText text={donate.modalNote} />
           </p>
 
           <div className="mt-6 flex flex-col gap-3 sm:flex-row">
-            <Button onClick={copyDetails} variant="forest" className="flex-1">
-              <span className="relative grid h-4 w-4 place-items-center" aria-hidden="true">
-                <AnimatePresence mode="wait" initial={false}>
-                  {copied ? (
-                    <motion.span
-                      key="check"
-                      initial={{ scale: 0.4, opacity: 0 }}
-                      animate={{ scale: 1, opacity: 1 }}
-                      exit={{ scale: 0.4, opacity: 0 }}
-                      transition={{ duration: 0.18 }}
-                      className="absolute"
-                    >
-                      <Check className="h-4 w-4" />
-                    </motion.span>
-                  ) : (
-                    <motion.span
-                      key="copy"
-                      initial={{ scale: 0.4, opacity: 0 }}
-                      animate={{ scale: 1, opacity: 1 }}
-                      exit={{ scale: 0.4, opacity: 0 }}
-                      transition={{ duration: 0.18 }}
-                      className="absolute"
-                    >
-                      <Copy className="h-4 w-4" />
-                    </motion.span>
-                  )}
-                </AnimatePresence>
-              </span>
+            <Button onClick={copyDetails} variant="green" className="flex-1">
+              {copied ? <Check className="h-4 w-4" aria-hidden="true" /> : <Copy className="h-4 w-4" aria-hidden="true" />}
               {copied ? "Copied!" : "Copy account details"}
             </Button>
-            <Button variant="outline-dark" onClick={() => setModalOpen(false)}>
+            <Button variant="outline-green" onClick={() => setModalOpen(false)}>
               Close
             </Button>
           </div>
-          <p className="mt-4 text-xs text-ink/55">{site.forms.privacy}</p>
+          <p className="mt-4 text-xs text-muted">{site.forms.privacy}</p>
         </div>
       </Modal>
     </>
@@ -465,7 +359,6 @@ function VolunteerForm({ onToast }: { onToast: (tone: ToastState["tone"], title:
     const res = await submitToApi(values);
     if (res.ok) {
       setSuccess(true);
-      fireConfetti();
       onToast("success", site.forms.successTitle, site.forms.successVolunteer);
       reset();
     } else {
@@ -475,18 +368,18 @@ function VolunteerForm({ onToast }: { onToast: (tone: ToastState["tone"], title:
   };
 
   return (
-    <div className="mx-auto max-w-2xl rounded-[2rem] border border-ink/10 bg-white p-6 shadow-[0_40px_80px_-55px_rgba(22,33,15,0.6)] sm:p-9">
+    <div className="max-w-2xl border border-ink/10 bg-white p-6 shadow-[0_0_30px_rgba(0,0,0,0.05)] sm:p-9">
       {success ? (
         <SuccessState message={site.forms.successVolunteer} onReset={() => setSuccess(false)} resetLabel="Send another response" />
       ) : (
         <>
           <div className="mb-6 flex items-start gap-3">
-            <span className="grid h-11 w-11 shrink-0 place-items-center rounded-2xl bg-forest/10 text-forest">
+            <span className="grid h-11 w-11 shrink-0 place-items-center bg-green text-white">
               <HandHeart className="h-5 w-5" aria-hidden="true" />
             </span>
             <div>
-              <h3 className="font-display text-2xl text-ink sm:text-3xl">Volunteer with us</h3>
-              <p className="mt-1 text-sm text-ink/70">{cfg.copy}</p>
+              <h3 className="font-display text-2xl font-bold text-green-dark sm:text-3xl">Volunteer with us</h3>
+              <p className="mt-1 text-sm text-muted">{cfg.copy}</p>
             </div>
           </div>
 
@@ -517,7 +410,7 @@ function VolunteerForm({ onToast }: { onToast: (tone: ToastState["tone"], title:
             <Honeypot register={register("company")} id="vol-company" />
 
             {errors.root?.message && (
-              <p role="alert" className="sm:col-span-2 rounded-xl border border-red-300 bg-red-50 px-4 py-3 text-sm text-red-800">
+              <p role="alert" className="border border-ink bg-cream px-4 py-3 text-sm font-semibold text-ink sm:col-span-2">
                 {errors.root.message}
               </p>
             )}
@@ -526,12 +419,12 @@ function VolunteerForm({ onToast }: { onToast: (tone: ToastState["tone"], title:
               <button
                 type="submit"
                 disabled={isSubmitting}
-                className="inline-flex items-center justify-center gap-2 rounded-full bg-forest px-7 py-3.5 text-[0.95rem] font-semibold text-white transition hover:bg-deep active:scale-[0.97] disabled:opacity-60"
+                className="inline-flex items-center justify-center gap-2 rounded-[2px] bg-green px-7 py-3.5 text-[0.95rem] font-semibold text-white transition-colors duration-300 hover:bg-green-dark disabled:opacity-60"
               >
                 {isSubmitting ? <Loader2 className="h-4 w-4 animate-spin" aria-hidden="true" /> : <Send className="h-4 w-4" aria-hidden="true" />}
                 {isSubmitting ? "Sending…" : cfg.button}
               </button>
-              <p className="text-xs text-ink/55">{site.forms.privacy}</p>
+              <p className="text-xs text-muted">{site.forms.privacy}</p>
             </div>
           </form>
         </>
@@ -560,7 +453,6 @@ function PartnerForm({ onToast }: { onToast: (tone: ToastState["tone"], title: s
     const res = await submitToApi(values);
     if (res.ok) {
       setSuccess(true);
-      fireConfetti();
       onToast("success", site.forms.successTitle, site.forms.successPartner);
       reset();
     } else {
@@ -570,18 +462,18 @@ function PartnerForm({ onToast }: { onToast: (tone: ToastState["tone"], title: s
   };
 
   return (
-    <div className="mx-auto max-w-2xl rounded-[2rem] border border-ink/10 bg-white p-6 shadow-[0_40px_80px_-55px_rgba(22,33,15,0.6)] sm:p-9">
+    <div className="max-w-2xl border border-ink/10 bg-white p-6 shadow-[0_0_30px_rgba(0,0,0,0.05)] sm:p-9">
       {success ? (
         <SuccessState message={site.forms.successPartner} onReset={() => setSuccess(false)} resetLabel="Send another enquiry" />
       ) : (
         <>
           <div className="mb-6 flex items-start gap-3">
-            <span className="grid h-11 w-11 shrink-0 place-items-center rounded-2xl bg-forest/10 text-forest">
+            <span className="grid h-11 w-11 shrink-0 place-items-center bg-green text-white">
               <Handshake className="h-5 w-5" aria-hidden="true" />
             </span>
             <div>
-              <h3 className="font-display text-2xl text-ink sm:text-3xl">Partner or sponsor</h3>
-              <p className="mt-1 text-sm text-ink/70">{cfg.copy}</p>
+              <h3 className="font-display text-2xl font-bold text-green-dark sm:text-3xl">Partner or sponsor</h3>
+              <p className="mt-1 text-sm text-muted">{cfg.copy}</p>
             </div>
           </div>
 
@@ -602,7 +494,7 @@ function PartnerForm({ onToast }: { onToast: (tone: ToastState["tone"], title: s
             <Honeypot register={register("company")} id="partner-company" />
 
             {errors.root?.message && (
-              <p role="alert" className="sm:col-span-2 rounded-xl border border-red-300 bg-red-50 px-4 py-3 text-sm text-red-800">
+              <p role="alert" className="border border-ink bg-cream px-4 py-3 text-sm font-semibold text-ink sm:col-span-2">
                 {errors.root.message}
               </p>
             )}
@@ -611,12 +503,12 @@ function PartnerForm({ onToast }: { onToast: (tone: ToastState["tone"], title: s
               <button
                 type="submit"
                 disabled={isSubmitting}
-                className="inline-flex items-center justify-center gap-2 rounded-full bg-forest px-7 py-3.5 text-[0.95rem] font-semibold text-white transition hover:bg-deep active:scale-[0.97] disabled:opacity-60"
+                className="inline-flex items-center justify-center gap-2 rounded-[2px] bg-green px-7 py-3.5 text-[0.95rem] font-semibold text-white transition-colors duration-300 hover:bg-green-dark disabled:opacity-60"
               >
                 {isSubmitting ? <Loader2 className="h-4 w-4 animate-spin" aria-hidden="true" /> : <Send className="h-4 w-4" aria-hidden="true" />}
                 {isSubmitting ? "Sending…" : cfg.button}
               </button>
-              <p className="text-xs text-ink/55">{site.forms.privacy}</p>
+              <p className="text-xs text-muted">{site.forms.privacy}</p>
             </div>
           </form>
         </>
@@ -652,23 +544,17 @@ function SuccessState({
   resetLabel: string;
 }) {
   return (
-    <motion.div
-      initial={{ opacity: 0, y: 12 }}
-      animate={{ opacity: 1, y: 0 }}
-      transition={{ duration: 0.45, ease: EASE }}
-      className="flex flex-col items-center py-6 text-center"
-      role="status"
-    >
+    <div className="flex flex-col items-center py-6 text-center" role="status">
       <SuccessCheck className="h-20 w-20" />
-      <h3 className="mt-5 font-display text-2xl text-ink sm:text-3xl">{site.forms.successTitle}</h3>
-      <p className="mt-2 max-w-sm text-sm leading-relaxed text-ink/70">{message}</p>
+      <h3 className="mt-5 font-display text-2xl font-bold text-green-dark sm:text-3xl">{site.forms.successTitle}</h3>
+      <p className="mt-2 max-w-sm text-sm leading-relaxed text-muted">{message}</p>
       <button
         type="button"
         onClick={onReset}
-        className="mt-6 inline-flex items-center gap-1.5 rounded-full border border-forest/30 px-5 py-2.5 text-sm font-semibold text-forest transition hover:bg-forest hover:text-cream"
+        className="mt-6 inline-flex items-center gap-1.5 rounded-[2px] border border-green px-5 py-2.5 text-sm font-semibold text-green transition-colors hover:bg-green hover:text-white"
       >
         {resetLabel}
       </button>
-    </motion.div>
+    </div>
   );
 }

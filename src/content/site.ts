@@ -84,34 +84,49 @@ export const site = {
   ],
 
   hero: {
-    eyebrow: "Reach Out to the Helpless Youth and Women Initiative",
-    words: ["Empower.", "Support.", "Transform."],
+    label: "Reach Out to the Helpless Youth and Women Initiative",
+    headline: "Together, we help youths and women stand on their own.",
     subheadline:
       "A society that thrives on excellence starts with hope, skills, and opportunity for every youth and woman.",
-    primaryCta: "Donate",
-    secondaryCta: "Watch our story",
-    tertiaryCta: "Become a volunteer",
+    primaryCta: "Donate Now",
+    secondaryCta: "Get Involved",
+    /** Path to a real photo in /public, e.g. "/assets/photos/hero.jpg". Empty = placeholder frame. */
+    photo: "",
+    photoAlt: "[PLACEHOLDER: photo — ROTHYAWI activity with youths and women]",
   },
 
-  marquee: [
-    "Education",
-    "Skills",
-    "Advocacy",
-    "Economic Empowerment",
-    "Family",
-    "Hope",
-    "Self-reliance",
-    "Social Inclusion",
-    "Sustainable Development",
-  ],
+  statement: {
+    text: "Empower, Support, Transform: restoring hope, building skills, creating sustainable pathways.",
+    playLabel: "Play our story",
+    scrollCta: "Scroll down",
+  },
 
   about: {
+    label: "About Us",
     heading: "Who we are",
     paragraphs: [
       "The Stella Odebode Initiative, convener of the Reach Out to the Helpless Youth and Women Initiative, is a non-governmental organisation in Nigeria with a mission to provide a network resource centre that promotes youth programmes to engage in educational and vocational acquisition.",
       "The initiative also looks out for the family, as it aims to strengthen the family as a social institution. It also renders assistance to indigent but brilliant students by offering scholarships and awards.",
       "The Reach Out to the Helpless Youth and Women Initiative is born out of the desire to have a society that thrives on excellence.",
     ],
+    checklist: [
+      "Scholarships and awards for brilliant students",
+      "Skills and vocational programmes for youth",
+      "Strengthening the family",
+    ],
+    cta: "Donate Now",
+    /** Optional real photo paths in /public. Empty = placeholder frames. */
+    photos: ["", ""] as string[],
+    photoAlts: [
+      "[PLACEHOLDER: photo — ROTHYAWI programme or event]",
+      "[PLACEHOLDER: photo — ROTHYAWI community activity]",
+    ],
+  },
+
+  cornerBanner: {
+    text: "Our door is always open to people who want to support each other",
+    primaryCta: "Donate Now",
+    secondaryCta: "Join Us Now",
   },
 
   missionVision: {
@@ -246,6 +261,7 @@ export const site = {
         date: "[PLACEHOLDER: date]",
         tag: "[PLACEHOLDER: tag]",
         summary: "[PLACEHOLDER: programme or event summary]",
+        image: "",
       },
       {
         id: "programme-2",
@@ -253,6 +269,7 @@ export const site = {
         date: "[PLACEHOLDER: date]",
         tag: "[PLACEHOLDER: tag]",
         summary: "[PLACEHOLDER: programme or event summary]",
+        image: "",
       },
       {
         id: "programme-3",
@@ -260,6 +277,7 @@ export const site = {
         date: "[PLACEHOLDER: date]",
         tag: "[PLACEHOLDER: tag]",
         summary: "[PLACEHOLDER: programme or event summary]",
+        image: "",
       },
       {
         id: "programme-4",
@@ -267,6 +285,7 @@ export const site = {
         date: "[PLACEHOLDER: date]",
         tag: "[PLACEHOLDER: tag]",
         summary: "[PLACEHOLDER: programme or event summary]",
+        image: "",
       },
     ] satisfies ProgramCard[],
   },
@@ -337,6 +356,31 @@ export const site = {
     },
   },
 
+  team: {
+    label: "Our people",
+    heading: "Meet our founder",
+    intro:
+      "ROTHYAWI is convened by Stella Odebode. More leadership profiles will be added when names, roles and photos are supplied.",
+    founder: {
+      name: "Stella Odebode",
+      role: "Founder and Convener",
+      photo: "[PLACEHOLDER: portrait of Stella Odebode]",
+    },
+    openings: [
+      { id: "leader-1", placeholder: "[PLACEHOLDER: team member name and role]" },
+      { id: "leader-2", placeholder: "[PLACEHOLDER: team member name and role]" },
+    ],
+    photoSlot: "[PLACEHOLDER: photo]",
+  },
+
+  testimonials: {
+    // Flip to true once real testimonials are supplied.
+    showTestimonials: false,
+    label: "Voices",
+    heading: "What people say",
+    items: [] as { quote: string; name: string; role: string }[],
+  },
+
   contactSection: {
     heading: "Contact us",
     intro: "Send a message, or reach us directly.",
@@ -346,8 +390,11 @@ export const site = {
 
   footer: {
     tagline: "…Empower, Support, Transform",
-    quickLinksTitle: "Explore",
-    contactTitle: "Reach us",
+    aboutTitle: "About",
+    quickLinksTitle: "Quick links",
+    contactTitle: "Contact",
+    galleryTitle: "Gallery",
+    gallerySlots: 6,
     credit: "A Stella Odebode Initiative project",
   },
 

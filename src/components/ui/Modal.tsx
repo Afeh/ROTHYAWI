@@ -31,6 +31,8 @@ export function Modal({ open, onClose, title, labelledBy, children, className, w
 
   useEffect(() => setMounted(true), []);
 
+  const onKeyClose = useCallback(() => onClose(), [onClose]);
+
   // Remember trigger and restore focus on close.
   useEffect(() => {
     if (!open) return;
@@ -49,7 +51,7 @@ export function Modal({ open, onClose, title, labelledBy, children, className, w
     const onKeyDown = (e: KeyboardEvent) => {
       if (e.key === "Escape") {
         e.preventDefault();
-        onClose();
+        onKeyClose();
         return;
       }
       if (e.key !== "Tab") return;
@@ -86,7 +88,7 @@ export function Modal({ open, onClose, title, labelledBy, children, className, w
         prev.focus({ preventScroll: true });
       }
     };
-  }, [open, onClose]);
+  }, [open, onKeyClose]);
 
   if (!mounted) return null;
 
@@ -95,11 +97,11 @@ export function Modal({ open, onClose, title, labelledBy, children, className, w
       {open && (
         <div className="fixed inset-0 z-[100] flex items-center justify-center p-4 sm:p-6" role="presentation">
           <motion.div
-            className="absolute inset-0 bg-deep/70 backdrop-blur-md"
+            className="absolute inset-0 bg-green-dark/80"
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
-            transition={{ duration: 0.3 }}
+            transition={{ duration: 0.25 }}
             onClick={onClose}
             aria-hidden="true"
           />
@@ -110,26 +112,24 @@ export function Modal({ open, onClose, title, labelledBy, children, className, w
             aria-label={labelledBy ? undefined : title}
             aria-labelledby={labelledBy}
             tabIndex={-1}
-            initial={reduced ? { opacity: 0 } : { opacity: 0, scale: 0.94, y: 16 }}
-            animate={{ opacity: 1, scale: 1, y: 0 }}
-            exit={reduced ? { opacity: 0 } : { opacity: 0, scale: 0.96, y: 10 }}
-            transition={{ duration: 0.45, ease: EASE }}
+            initial={reduced ? { opacity: 0 } : { opacity: 0, scale: 0.97 }}
+            animate={{ opacity: 1, scale: 1 }}
+            exit={reduced ? { opacity: 0 } : { opacity: 0, scale: 0.98 }}
+            transition={{ duration: 0.3, ease: EASE }}
             className={cn(
-              "relative z-10 max-h-[90dvh] w-full overflow-y-auto rounded-3xl bg-paper text-ink shadow-2xl outline-none",
+              "relative z-10 max-h-[90dvh] w-full overflow-y-auto rounded-[2px] bg-white text-ink shadow-[0_20px_60px_-20px_rgba(0,0,0,0.35)] outline-none",
               wide ? "max-w-4xl" : "max-w-lg",
               className
             )}
           >
-            <div className="sticky top-3 z-20 flex h-0 justify-end pr-3">
-              <button
-                type="button"
-                onClick={onClose}
-                aria-label="Close dialog"
-                className="grid h-10 w-10 place-items-center rounded-full bg-ink/80 text-cream shadow-lg backdrop-blur transition hover:bg-ink"
-              >
-                <X className="h-5 w-5" aria-hidden="true" />
-              </button>
-            </div>
+            <button
+              type="button"
+              onClick={onClose}
+              aria-label="Close dialog"
+              className="absolute right-3 top-3 z-20 grid h-10 w-10 place-items-center rounded-[2px] bg-white text-ink ring-1 ring-ink/15 transition-colors hover:bg-green-dark hover:text-white"
+            >
+              <X className="h-5 w-5" aria-hidden="true" />
+            </button>
             {children}
           </motion.div>
         </div>

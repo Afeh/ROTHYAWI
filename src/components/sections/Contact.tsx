@@ -21,7 +21,7 @@ import { Field, Input, Select, Textarea } from "@/components/ui/Field";
 import { SuccessCheck } from "@/components/ui/SuccessCheck";
 import { Toast, type ToastState } from "@/components/ui/Toast";
 import { contactSchema, type ContactValues } from "@/lib/validation";
-import { fireConfetti, submitToApi } from "@/lib/forms";
+import { submitToApi } from "@/lib/forms";
 import { on } from "@/lib/bus";
 import { EASE } from "@/lib/animations";
 import { copyText } from "@/lib/utils";
@@ -51,7 +51,6 @@ export function Contact() {
     return on("rothyawi:prefill-contact", ({ subject }) => {
       setSuccess(false);
       setValue("subject", subject, { shouldValidate: false });
-      // If the select has no matching option, keep the value readable.
       const select = document.getElementById("contact-subject") as HTMLSelectElement | null;
       if (select) {
         const hasOption = Array.from(select.options).some((o) => o.value === subject);
@@ -70,7 +69,6 @@ export function Contact() {
     const res = await submitToApi(values);
     if (res.ok) {
       setSuccess(true);
-      fireConfetti();
       setToast({ open: true, tone: "success", title: site.forms.successTitle, message: site.forms.successContact });
       reset({ type: "contact", name: "", email: "", subject: "", message: "", company: "" });
     } else {
@@ -90,77 +88,49 @@ export function Contact() {
   const subjectOptions = [...site.forms.subjects];
 
   return (
-    <section id="contact" className="relative scroll-mt-24 overflow-hidden bg-paper py-20 text-ink sm:py-24">
-      <div
-        className="pointer-events-none absolute -left-32 bottom-0 h-96 w-96 rounded-full opacity-20 blur-3xl"
-        style={{ background: "radial-gradient(circle, #A9BCA0, transparent 70%)" }}
-        aria-hidden="true"
-      />
-      <div className="container-x relative">
-        <div className="mx-auto mb-10 max-w-2xl text-center sm:mb-14">
-          <motion.p
-            initial={{ opacity: 0, y: 12 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true, amount: 0.4 }}
-            transition={{ duration: 0.6, ease: EASE }}
-            className="mb-4 inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.22em] text-forest"
-          >
-            <span className="h-px w-8 bg-gold" aria-hidden="true" />
+    <section id="contact" className="scroll-mt-24 bg-cream text-ink">
+      <div className="container-x section-pad">
+        <div className="mb-10 max-w-2xl sm:mb-12">
+          <p className="inline-flex items-center gap-3 text-xs font-semibold uppercase tracking-[0.18em] text-green">
+            <span className="h-0.5 w-8 bg-gold" aria-hidden="true" />
             We&apos;d love to hear from you
-            <span className="h-px w-8 bg-gold" aria-hidden="true" />
-          </motion.p>
-          <motion.h2
-            initial={{ opacity: 0, y: 22 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true, amount: 0.4 }}
-            transition={{ duration: 0.7, ease: EASE, delay: 0.05 }}
-            className="fluid-h2 font-medium"
-          >
-            {site.contactSection.heading}
-          </motion.h2>
-          <motion.p
-            initial={{ opacity: 0 }}
-            whileInView={{ opacity: 1 }}
-            viewport={{ once: true, amount: 0.4 }}
-            transition={{ duration: 0.7, delay: 0.15 }}
-            className="mt-4 text-base text-ink/70 sm:text-lg"
-          >
-            {site.contactSection.intro}
-          </motion.p>
+          </p>
+          <h2 className="fluid-h2 mt-4 font-display text-green-dark">{site.contactSection.heading}</h2>
+          <p className="mt-4 text-base leading-[1.7] text-ink/75 sm:text-lg">{site.contactSection.intro}</p>
         </div>
 
         <div className="grid gap-8 lg:grid-cols-[1.15fr_0.85fr] lg:gap-10">
           {/* Form card */}
-          <div className="rounded-[2rem] border border-ink/10 bg-white p-6 shadow-[0_40px_80px_-55px_rgba(22,33,15,0.6)] sm:p-9">
+          <div className="border border-ink/10 bg-white p-6 shadow-[0_0_30px_rgba(0,0,0,0.05)] sm:p-9">
             <AnimatePresence mode="wait" initial={false}>
               {success ? (
                 <motion.div
                   key="success"
-                  initial={{ opacity: 0, y: 12 }}
+                  initial={{ opacity: 0, y: 8 }}
                   animate={{ opacity: 1, y: 0 }}
                   exit={{ opacity: 0 }}
-                  transition={{ duration: 0.45, ease: EASE }}
+                  transition={{ duration: 0.3, ease: EASE }}
                   className="flex flex-col items-center py-8 text-center"
                   role="status"
                 >
                   <SuccessCheck className="h-20 w-20" />
-                  <h3 className="mt-5 font-display text-2xl text-ink sm:text-3xl">{site.forms.successTitle}</h3>
-                  <p className="mt-2 max-w-sm text-sm leading-relaxed text-ink/70">{site.forms.successContact}</p>
+                  <h3 className="mt-5 font-display text-2xl font-bold text-green-dark sm:text-3xl">
+                    {site.forms.successTitle}
+                  </h3>
+                  <p className="mt-2 max-w-sm text-sm leading-relaxed text-muted">
+                    {site.forms.successContact}
+                  </p>
                   <button
                     type="button"
                     onClick={() => setSuccess(false)}
-                    className="mt-6 inline-flex items-center gap-1.5 rounded-full border border-forest/30 px-5 py-2.5 text-sm font-semibold text-forest transition hover:bg-forest hover:text-cream"
+                    className="mt-6 inline-flex items-center gap-1.5 rounded-[2px] border border-green px-5 py-2.5 text-sm font-semibold text-green transition-colors hover:bg-green hover:text-white"
                   >
                     Send another message
                   </button>
                 </motion.div>
               ) : (
-                <motion.form
+                <form
                   key="form"
-                  initial={{ opacity: 0 }}
-                  animate={{ opacity: 1 }}
-                  exit={{ opacity: 0 }}
-                  transition={{ duration: 0.3, ease: EASE }}
                   onSubmit={handleSubmit(onSubmit)}
                   noValidate
                   className="relative grid gap-5 sm:grid-cols-2"
@@ -191,7 +161,7 @@ export function Contact() {
                   </div>
 
                   {errors.root?.message && (
-                    <p role="alert" className="rounded-xl border border-red-300 bg-red-50 px-4 py-3 text-sm text-red-800 sm:col-span-2">
+                    <p role="alert" className="border border-ink bg-cream px-4 py-3 text-sm font-semibold text-ink sm:col-span-2">
                       {errors.root.message}
                     </p>
                   )}
@@ -200,14 +170,14 @@ export function Contact() {
                     <button
                       type="submit"
                       disabled={isSubmitting}
-                      className="inline-flex items-center justify-center gap-2 rounded-full bg-forest px-7 py-3.5 text-[0.95rem] font-semibold text-white transition hover:bg-deep active:scale-[0.97] disabled:opacity-60"
+                      className="inline-flex items-center justify-center gap-2 rounded-[2px] bg-green px-7 py-3.5 text-[0.95rem] font-semibold text-white transition-colors duration-300 hover:bg-green-dark disabled:opacity-60"
                     >
                       {isSubmitting ? <Loader2 className="h-4 w-4 animate-spin" aria-hidden="true" /> : <Send className="h-4 w-4" aria-hidden="true" />}
                       {isSubmitting ? "Sending…" : site.contactSection.button}
                     </button>
-                    <p className="text-xs text-ink/55">{site.forms.privacy}</p>
+                    <p className="text-xs text-muted">{site.forms.privacy}</p>
                   </div>
-                </motion.form>
+                </form>
               )}
             </AnimatePresence>
           </div>
@@ -215,58 +185,45 @@ export function Contact() {
           {/* Details */}
           <div className="flex flex-col gap-4">
             {/* Email with copy */}
-            <div className="rounded-[1.5rem] border border-ink/10 bg-white p-5 shadow-[0_24px_50px_-45px_rgba(22,33,15,0.6)] sm:p-6">
-              <div className="flex items-start gap-4">
-                <span className="grid h-11 w-11 shrink-0 place-items-center rounded-2xl bg-forest/10 text-forest">
-                  <Mail className="h-5 w-5" aria-hidden="true" />
-                </span>
-                <div className="min-w-0 flex-1">
-                  <p className="text-xs font-semibold uppercase tracking-[0.16em] text-ink/55">Email</p>
-                  <a
-                    href={`mailto:${site.contact.email}`}
-                    className="mt-0.5 block break-all font-medium text-ink underline-offset-4 hover:text-forest hover:underline"
-                  >
-                    {site.contact.email}
-                  </a>
-                </div>
-                <CopyButton
-                  copied={copiedKey === "email"}
-                  onClick={() => copyValue("email", site.contact.email)}
-                  label="Copy email address"
-                />
+            <div className="flex items-start gap-4 border border-ink/10 bg-white p-5 shadow-[0_0_30px_rgba(0,0,0,0.05)]">
+              <span className="grid h-11 w-11 shrink-0 place-items-center bg-green text-white">
+                <Mail className="h-5 w-5" aria-hidden="true" />
+              </span>
+              <div className="min-w-0 flex-1">
+                <p className="text-xs font-semibold uppercase tracking-[0.14em] text-muted">Email</p>
+                <a
+                  href={`mailto:${site.contact.email}`}
+                  className="mt-1 block break-all text-sm font-semibold text-ink underline-offset-4 hover:text-green hover:underline"
+                >
+                  {site.contact.email}
+                </a>
               </div>
+              <CopyButton
+                copied={copiedKey === "email"}
+                onClick={() => copyValue("email", site.contact.email)}
+                label="Copy email address"
+              />
             </div>
 
             {/* Instagram */}
-            <div className="rounded-[1.5rem] border border-ink/10 bg-white p-5 shadow-[0_24px_50px_-45px_rgba(22,33,15,0.6)] sm:p-6">
-              <div className="flex items-start gap-4">
-                <span className="grid h-11 w-11 shrink-0 place-items-center rounded-2xl bg-forest/10 text-forest">
-                  <Instagram className="h-5 w-5" aria-hidden="true" />
-                </span>
-                <div className="min-w-0 flex-1">
-                  <p className="text-xs font-semibold uppercase tracking-[0.16em] text-ink/55">Instagram</p>
-                  <a
-                    href={site.contact.instagramUrl}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="mt-0.5 block font-medium text-ink underline-offset-4 hover:text-forest hover:underline"
-                  >
-                    {site.contact.instagramHandle}
-                  </a>
-                </div>
-              </div>
-            </div>
+            <DetailCard icon={<Instagram className="h-5 w-5" aria-hidden="true" />} label="Instagram">
+              <a
+                href={site.contact.instagramUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="font-semibold text-ink underline-offset-4 hover:text-green hover:underline"
+              >
+                {site.contact.instagramHandle}
+              </a>
+            </DetailCard>
 
             {/* Facebook */}
-            <DetailCard
-              icon={<Facebook className="h-5 w-5" aria-hidden="true" />}
-              label="Facebook"
-            >
+            <DetailCard icon={<Facebook className="h-5 w-5" aria-hidden="true" />} label="Facebook">
               <a
                 href={site.contact.facebookUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="font-medium text-ink underline-offset-4 hover:text-forest hover:underline"
+                className="font-semibold text-ink underline-offset-4 hover:text-green hover:underline"
               >
                 ROTHYAWI on Facebook
               </a>
@@ -274,14 +231,14 @@ export function Contact() {
 
             {/* Address */}
             <DetailCard icon={<MapPin className="h-5 w-5" aria-hidden="true" />} label="Address">
-              <p className="font-medium leading-relaxed text-ink">{site.contact.address}</p>
+              <p className="font-semibold leading-relaxed text-ink">{site.contact.address}</p>
             </DetailCard>
 
             <div className="grid gap-4 xs:grid-cols-2">
               <DetailCard icon={<Phone className="h-5 w-5" aria-hidden="true" />} label="Phone">
                 <a
                   href={`tel:${site.contact.phone.replace(/[^+\d]/g, "")}`}
-                  className="font-medium text-ink underline-offset-4 hover:text-forest hover:underline"
+                  className="font-semibold text-ink underline-offset-4 hover:text-green hover:underline"
                 >
                   {site.contact.phone}
                 </a>
@@ -291,7 +248,7 @@ export function Contact() {
                   href={`https://wa.me/${site.contact.whatsapp.replace(/\D/g, "")}`}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="font-medium text-ink underline-offset-4 hover:text-forest hover:underline"
+                  className="font-semibold text-ink underline-offset-4 hover:text-green hover:underline"
                 >
                   {site.contact.whatsapp}
                 </a>
@@ -312,31 +269,9 @@ function CopyButton({ copied, onClick, label }: { copied: boolean; onClick: () =
       type="button"
       onClick={onClick}
       aria-label={copied ? "Copied" : label}
-      className="grid h-10 w-10 shrink-0 place-items-center rounded-full border border-ink/15 text-ink/70 transition hover:border-forest hover:bg-forest hover:text-cream"
+      className="grid h-10 w-10 shrink-0 place-items-center rounded-[2px] border border-ink/20 text-ink transition-colors hover:bg-green hover:text-white"
     >
-      <AnimatePresence mode="wait" initial={false}>
-        {copied ? (
-          <motion.span
-            key="check"
-            initial={{ scale: 0.4, opacity: 0 }}
-            animate={{ scale: 1, opacity: 1 }}
-            exit={{ scale: 0.4, opacity: 0 }}
-            transition={{ duration: 0.18 }}
-          >
-            <Check className="h-4 w-4" aria-hidden="true" />
-          </motion.span>
-        ) : (
-          <motion.span
-            key="copy"
-            initial={{ scale: 0.4, opacity: 0 }}
-            animate={{ scale: 1, opacity: 1 }}
-            exit={{ scale: 0.4, opacity: 0 }}
-            transition={{ duration: 0.18 }}
-          >
-            <Copy className="h-4 w-4" aria-hidden="true" />
-          </motion.span>
-        )}
-      </AnimatePresence>
+      {copied ? <Check className="h-4 w-4" aria-hidden="true" /> : <Copy className="h-4 w-4" aria-hidden="true" />}
     </button>
   );
 }
@@ -351,14 +286,14 @@ function DetailCard({
   children: React.ReactNode;
 }) {
   return (
-    <div className="rounded-[1.5rem] border border-ink/10 bg-white p-5 shadow-[0_24px_50px_-45px_rgba(22,33,15,0.6)]">
+    <div className="border border-ink/10 bg-white p-5 shadow-[0_0_30px_rgba(0,0,0,0.05)]">
       <div className="flex items-start gap-4">
-        <span className="grid h-11 w-11 shrink-0 place-items-center rounded-2xl bg-forest/10 text-forest">
+        <span className="grid h-11 w-11 shrink-0 place-items-center bg-green text-white">
           {icon}
         </span>
         <div className="min-w-0 flex-1">
-          <p className="text-xs font-semibold uppercase tracking-[0.16em] text-ink/55">{label}</p>
-          <div className="mt-1 text-sm text-ink/80">{children}</div>
+          <p className="text-xs font-semibold uppercase tracking-[0.14em] text-muted">{label}</p>
+          <div className="mt-1 text-sm text-ink">{children}</div>
         </div>
       </div>
     </div>

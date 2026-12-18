@@ -23,8 +23,6 @@ export function Providers({ children }: { children: ReactNode }) {
       touchMultiplier: 1.4,
     });
     setLenis(lenis);
-    // If the intro overlay is already holding the scroll, keep Lenis stopped.
-    if (document.body.style.overflow === "hidden") lenis.stop();
 
     let rafId = 0;
     let running = true;

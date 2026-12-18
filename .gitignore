@@ -10,3 +10,4 @@ next-env.d.ts
 .env*.local
 preview-*.png
 .DS_Store
+.screens

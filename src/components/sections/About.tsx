@@ -1,207 +1,107 @@
 "use client";
 
-import { useRef } from "react";
-import { motion, useReducedMotion, useScroll, useTransform, type MotionValue } from "framer-motion";
+import Image from "next/image";
+import { motion } from "framer-motion";
+import { Check, Heart } from "lucide-react";
 import { site } from "@/content/site";
-import { EASE, VIEWPORT_ONCE } from "@/lib/animations";
-import { useMounted } from "@/lib/hooks";
+import { Button } from "@/components/ui/Button";
+import { PhotoPlaceholder } from "@/components/ui/Placeholder";
+import { emit } from "@/lib/bus";
+import { scrollToTarget } from "@/lib/scroll";
+import { reveal } from "@/lib/animations";
 
 export function About() {
+  const donate = () => {
+    emit("rothyawi:tab", { id: "donate" });
+    scrollToTarget("get-involved");
+  };
+
   return (
-    <section id="about" className="relative z-10 scroll-mt-24 overflow-hidden bg-paper pt-40 text-ink sm:pt-44">
-      {/* Soft sage wash behind the section */}
-      <div
-        className="pointer-events-none absolute -left-40 top-24 h-[26rem] w-[26rem] rounded-full opacity-25 blur-3xl"
-        style={{ background: "radial-gradient(circle, #A9BCA0, transparent 70%)" }}
-        aria-hidden="true"
-      />
-      <div className="container-x relative grid gap-12 pb-6 lg:grid-cols-[minmax(0,0.85fr)_minmax(0,1.15fr)] lg:gap-16">
-        {/* Sticky left column */}
-        <div className="lg:sticky lg:top-28 lg:self-start">
+    <section id="about" className="scroll-mt-24 bg-white text-ink">
+      <div className="container-x section-pad grid items-center gap-12 lg:grid-cols-2 lg:gap-16">
+        {/* Offset photo collage */}
+        <motion.div {...reveal()} className="relative mx-auto w-full max-w-md pb-12 pr-6 lg:max-w-none">
+          {/* White corner notch behind the main photo */}
+          <div className="absolute -left-3 -top-3 h-20 w-20 border border-ink/10 bg-white" aria-hidden="true" />
+          <div className="relative aspect-[4/5] w-[86%] overflow-hidden bg-white p-2 shadow-[0_0_30px_rgba(0,0,0,0.08)]">
+            {site.about.photos?.[0] ? (
+              <Image
+                src={site.about.photos[0]}
+                alt={site.about.photoAlts[0]}
+                fill
+                sizes="(max-width: 1024px) 80vw, 420px"
+                className="object-cover"
+              />
+            ) : (
+              <PhotoPlaceholder label="[PLACEHOLDER: photo]" />
+            )}
+          </div>
+          <div className="absolute bottom-0 right-0 aspect-[4/3] w-[56%] overflow-hidden border-4 border-white bg-white shadow-[0_0_30px_rgba(0,0,0,0.12)]">
+            {site.about.photos?.[1] ? (
+              <Image
+                src={site.about.photos[1]}
+                alt={site.about.photoAlts[1]}
+                fill
+                sizes="(max-width: 1024px) 50vw, 260px"
+                className="object-cover"
+              />
+            ) : (
+              <PhotoPlaceholder label="[PLACEHOLDER: photo]" iconClassName="h-6 w-6" />
+            )}
+          </div>
+        </motion.div>
+
+        {/* Copy */}
+        <div>
           <motion.p
-            initial={{ opacity: 0, y: 14 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={VIEWPORT_ONCE}
-            transition={{ duration: 0.6, ease: EASE }}
-            className="mb-4 inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.22em] text-forest"
+            {...reveal()}
+            className="inline-flex items-center gap-3 text-xs font-semibold uppercase tracking-[0.18em] text-green"
           >
-            <span className="h-px w-8 bg-gold" aria-hidden="true" />
-            About us
+            <span className="h-0.5 w-8 bg-gold" aria-hidden="true" />
+            {site.about.label}
           </motion.p>
-          <motion.h2
-            initial={{ opacity: 0, y: 24 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={VIEWPORT_ONCE}
-            transition={{ duration: 0.7, ease: EASE, delay: 0.05 }}
-            className="fluid-h2 font-medium text-ink"
-          >
+
+          <motion.h2 {...reveal(0.05)} className="fluid-h2 mt-4 font-display text-green-dark">
             {site.about.heading}
           </motion.h2>
-          <p className="mt-4 max-w-sm text-base leading-relaxed text-ink/70">
-            A non-governmental organisation in Nigeria, convened by {site.convener}.
-          </p>
 
-          {/* Hand-and-leaf illustration that draws itself on view */}
-          <HandLeafArt />
-        </div>
+          <div className="mt-5 space-y-4 text-base leading-[1.7] text-ink/80">
+            {site.about.paragraphs.map((p, i) => (
+              <motion.p key={i} {...reveal(0.08 + i * 0.05)}>
+                {p}
+              </motion.p>
+            ))}
+          </div>
 
-        {/* Scrolling paragraphs with word-by-word highlight */}
-        <div className="flex flex-col gap-8 lg:pt-10">
-          {site.about.paragraphs.map((p, i) => (
-            <ScrubParagraph key={i} text={p} first={i === 0} />
-          ))}
+          <motion.ul {...reveal(0.2)} className="mt-6 space-y-2.5">
+            {site.about.checklist.map((item) => (
+              <li key={item} className="flex items-start gap-3 text-[0.98rem] font-semibold text-ink">
+                <span className="mt-0.5 grid h-5 w-5 shrink-0 place-items-center bg-green text-white" aria-hidden="true">
+                  <Check className="h-3.5 w-3.5" strokeWidth={3} />
+                </span>
+                {item}
+              </li>
+            ))}
+          </motion.ul>
+
           <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={VIEWPORT_ONCE}
-            transition={{ duration: 0.7, ease: EASE }}
-            className="mt-2 rounded-2xl border border-forest/15 bg-white/60 p-6 shadow-[0_18px_50px_-36px_rgba(22,33,15,0.5)] sm:p-7"
+            {...reveal(0.25)}
+            className="mt-8 flex flex-col items-start gap-4 bg-gold p-6 text-green-dark sm:flex-row sm:items-center sm:justify-between"
           >
-            <p className="font-display text-xl italic leading-snug text-forest sm:text-2xl">
-              “{site.tagline}”
+            <p className="font-display text-xl font-bold leading-snug">
+              {site.tagline}
             </p>
-            <p className="mt-2 text-sm font-medium uppercase tracking-[0.18em] text-ink/60">
-              {site.name} · {site.convener}
-            </p>
+            <Button
+              variant="green"
+              onClick={donate}
+              className="shrink-0 !bg-green-dark hover:!bg-green"
+            >
+              <Heart className="h-4 w-4" aria-hidden="true" />
+              {site.about.cta}
+            </Button>
           </motion.div>
         </div>
       </div>
     </section>
-  );
-}
-
-function ScrubParagraph({ text, first }: { text: string; first?: boolean }) {
-  const ref = useRef<HTMLParagraphElement>(null);
-  const reduced = useReducedMotion();
-  const { scrollYProgress } = useScroll({
-    target: ref,
-    offset: ["start 0.85", "end 0.55"],
-  });
-
-  const words = text.split(" ");
-  const total = words.length;
-
-  return (
-    <p
-      ref={ref}
-      className={
-        first
-          ? "text-[1.15rem] leading-relaxed text-ink sm:text-[1.3rem] sm:leading-[1.75]"
-          : "text-[1.05rem] leading-relaxed text-ink sm:text-[1.15rem] sm:leading-[1.8]"
-      }
-    >
-      {words.map((word, i) => (
-        <ScrubWord
-          key={`${word}-${i}`}
-          progress={scrollYProgress}
-          start={i / total}
-          end={Math.min(1, (i + 2) / total)}
-          reduced={!!reduced}
-        >
-          {word}
-        </ScrubWord>
-      ))}
-    </p>
-  );
-}
-
-function ScrubWord({
-  children,
-  progress,
-  start,
-  end,
-  reduced,
-}: {
-  children: React.ReactNode;
-  progress: MotionValue<number>;
-  start: number;
-  end: number;
-  reduced: boolean;
-}) {
-  const opacity = useTransform(progress, [start, end], [0.25, 1]);
-  const mounted = useMounted();
-  // First render matches the server; after mount, reduced-motion visitors see
-  // static full-opacity text instead of the scroll-scrubbed effect.
-  return (
-    <motion.span style={mounted && reduced ? { opacity: 1 } : { opacity }} className="inline">
-      {children}{" "}
-    </motion.span>
-  );
-}
-
-function HandLeafArt() {
-  // Same initial state on server and client; the draw-in is a simple path
-  // reveal, so it is kept for everyone (no transform motion).
-  const draw = (delay: number) => ({
-    initial: { pathLength: 0, opacity: 0 },
-    whileInView: { pathLength: 1, opacity: 1 },
-    viewport: { once: true, amount: 0.4 },
-    transition: { pathLength: { duration: 1.6, ease: EASE, delay }, opacity: { duration: 0.3, delay } },
-  });
-
-  return (
-    <motion.svg
-      viewBox="0 0 360 210"
-      className="mt-8 hidden h-auto w-full max-w-[330px] text-forest lg:block"
-      fill="none"
-      stroke="currentColor"
-      strokeWidth="2.4"
-      strokeLinecap="round"
-      strokeLinejoin="round"
-      aria-hidden="true"
-    >
-      {/* Open hand */}
-      <motion.path
-        d="M40 178 C70 168 92 156 112 138 C124 127 120 112 108 116 C96 120 86 136 74 150"
-        {...draw(0.1)}
-      />
-      <motion.path
-        d="M112 138 C128 124 150 128 168 124 C190 119 214 114 236 110 C250 107 256 122 242 130 C224 140 200 146 180 152 C164 157 150 160 138 168 C122 178 104 184 86 184"
-        {...draw(0.35)}
-      />
-      <motion.path
-        d="M106 122 C104 110 108 98 118 92"
-        stroke="#B8963E"
-        strokeWidth="3"
-        {...draw(0.7)}
-      />
-      {/* Sprout stem + leaves */}
-      <motion.path
-        d="M168 124 C170 96 164 72 176 46"
-        {...draw(0.55)}
-      />
-      <motion.path
-        d="M176 48 C156 50 136 40 128 20 C150 16 170 26 176 48 Z"
-        fill="#A9BCA0"
-        fillOpacity="0.45"
-        {...draw(0.85)}
-      />
-      <motion.path
-        d="M176 48 C196 46 214 34 222 14 C200 12 182 24 176 48 Z"
-        fill="#1F5A36"
-        fillOpacity="0.16"
-        {...draw(1.0)}
-      />
-      <motion.path
-        d="M174 80 C188 74 204 76 216 86 C200 94 184 92 174 80 Z"
-        fill="#B8963E"
-        fillOpacity="0.3"
-        stroke="#B8963E"
-        {...draw(1.15)}
-      />
-      {/* Sparkle */}
-      <motion.path
-        d="M300 42 l0 18 M291 51 l18 0"
-        stroke="#B8963E"
-        strokeWidth="3"
-        {...draw(1.3)}
-      />
-      <motion.path
-        d="M268 158 l0 12 M262 164 l12 0"
-        stroke="#B8963E"
-        strokeWidth="2.4"
-        {...draw(1.45)}
-      />
-    </motion.svg>
   );
 }

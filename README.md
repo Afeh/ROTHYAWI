@@ -3,9 +3,16 @@
 Single-page marketing site for **ROTHYAWI** (Reach Out to the Helpless Youth and Women Initiative),
 convened by The Stella Odebode Initiative.
 
-Built with **Next.js 16 (App Router) + TypeScript + Tailwind CSS v4**, with **Framer Motion**,
-**GSAP** (installed, reserved for heavier scroll scenes), **Lenis** smooth scrolling, **React Hook Form + Zod**,
-and **lucide-react** icons. Content lives in one file: `src/content/site.ts`.
+Built with **Next.js 16 (App Router) + TypeScript + Tailwind CSS v4**, with **Framer Motion**
+(one subtle scroll-reveal system only), **Lenis** smooth scrolling, **React Hook Form + Zod**,
+and **lucide-react** icons. Fonts: **Josefin Sans** (display) and **Open Sans** (body).
+Content lives in one file: `src/content/site.ts`.
+
+The visual direction follows `rothyawi-redesign-v3.md`: flat colour blocks, square corners
+(max 2px radius), strong typography, neutral grey photo placeholders, restrained motion.
+Palette: green `#1F5A36`, green-dark `#102B1C`, gold `#C9962B`, cream `#FBF6E9`, white,
+ink `#16210F`, muted `#6B7280`. No gradients, glows, particles, flip cards, tilt, marquee,
+intro curtain, confetti or custom cursor.
 
 ---
 
@@ -33,8 +40,12 @@ Scripts:
 
 Open **`src/content/site.ts`**. Everything the visitor reads is there:
 
-- `hero`, `about`, `missionVision`, `focus`, `impact`, `videos`, `programmes`, `scholarship`,
-  `getInvolved`, `contactSection`, `footer`, `forms`, `nav`, `contact` (email, Instagram, socials).
+- `hero`, `statement`, `about`, `missionVision`, `focus`, `impact`, `programmes`,
+  `cornerBanner`, `videos`, `scholarship`, `getInvolved`, `team`, `testimonials`,
+  `contactSection`, `footer`, `forms`, `nav`, `contact` (email, address, phone, socials).
+- Real photo paths can be added to `hero.photo`, `about.photos`, `programmes.cards[].image`,
+  `videos.items[].cardPoster` and `team.founder.photo`. Empty values show neutral grey
+  placeholder frames.
 
 Anything shown as `[PLACEHOLDER: …]` on the page must be confirmed and is listed in
 [`PLACEHOLDERS.md`](./PLACEHOLDERS.md).
@@ -43,8 +54,15 @@ Anything shown as `[PLACEHOLDER: …]` on the page must be confirmed and is list
 
 Hidden by default (`impact.showImpact: false`). When real numbers arrive, set the values in
 `impact.counters` (e.g. `value: 250`) and set `showImpact: true`. The `placeholder` string
-(e.g. `"0000"`) is shown while the value is `0`. Counters animate once at 40% visibility with a
-gold sparkle at completion.
+(e.g. `"0000"`) is shown while the value is `0`. Counters count up once at 40% visibility.
+The section renders as a green band with a 2×2 grid of gold and green tiles.
+
+### Testimonials & team
+
+Testimonials are hidden by default (`testimonials.showTestimonials: false` and an empty
+`items` list). Add real quotes with name and role, then set `showTestimonials: true`.
+`team` holds the confirmed founder (Stella Odebode) and placeholder cards for other leaders
+until names, roles and photos are supplied.
 
 ### Videos — three modes
 
@@ -108,27 +126,27 @@ message. Personal data is only used to send the email; nothing is stored.
 
 ## Accessibility & reduced motion
 
-- Calm white, green and gold palette (no purple or pink); gold is used only as a small accent.
-  The logo image is not recoloured — it sits on a white plate wherever it is over green.
+- Flat green, muted gold, cream and white palette (no purple or pink). Gold fills are used
+  only on primary buttons and the statement band; text on gold is green-dark. The logo image
+  is not recoloured — it sits on small white plates in the navbar, footer and video fallback.
 - Semantic landmarks (`header`, `nav`, `main`, `section`, `footer`), one `<h1>`, skip link,
-  visible gold focus rings, labelled fields with error associations.
+  visible gold focus rings, labelled fields with error associations. Labels are green/ink
+  with gold lines so small text meets AA contrast.
 - The native system cursor is always visible; there is no custom cursor or trail.
-- Dialogs (video, focus-area details, donation, mobile menu) trap focus, close on **Esc** and
-  click-outside, lock page scroll, and return focus to the trigger.
-- Flip cards are real toggle buttons (`aria-pressed`); hidden faces are `inert` +
-  `aria-hidden`, so screen readers only read the visible side.
-- **`prefers-reduced-motion`**: Lenis smooth scroll, intro, particles, marquee loop, tilt,
-  parallax, brush stroke and counter animation are all disabled.
-  Framer Motion is also wrapped in `<MotionConfig reducedMotion="user">`. To check: enable
-  “Reduce motion” in your OS (or DevTools → Rendering → Emulate CSS `prefers-reduced-motion`)
-  and reload.
-- Ambient CSS loops are paused when the tab is hidden or the marquee is off-screen.
+- Dialogs (video, focus-area details, donation) trap focus, close on **Esc** and
+  click-outside, lock page scroll, and return focus to the trigger. The mobile menu is a
+  simple slide-down panel that closes on Esc and at desktop width.
+- **`prefers-reduced-motion`**: Lenis smooth scroll, the fade-up reveal, the subtle hero
+  photo zoom and counter animation are disabled. Framer Motion is also wrapped in
+  `<MotionConfig reducedMotion="user">`. To check: enable “Reduce motion” in your OS (or
+  DevTools → Rendering → Emulate CSS `prefers-reduced-motion`) and reload.
 - Video modal links to `public/transcript.txt` (the supplied transcript).
-- Heavy optional libraries (`canvas-confetti`) are imported dynamically.
+- Forms show a simple check icon and message on success; no confetti.
 
 ## Performance & SEO
 
-- `next/image` with AVIF/WebP, priority logo, font `display: swap` via `next/font`.
+- `next/image` with AVIF/WebP, priority small logo, font `display: swap` via `next/font`.
+- Favicons and the OG image use a clean “R” monogram / typographic wordmark on flat green.
 - Metadata, Open Graph, Twitter card, `lang="en-NG"`, JSON-LD `NGO` schema,
   `sitemap.xml`, `robots.txt`, `manifest.webmanifest`, favicons and 1200×630 OG image.
 - Canonical, Open Graph, Twitter, sitemap, robots and JSON-LD URLs all use
@@ -172,11 +190,12 @@ src/
   app/            layout.tsx, page.tsx, globals.css, api/contact/route.ts,
                   sitemap.ts, robots.ts, manifest.ts, icon.png
   components/
-    layout/       Navbar, MobileMenu, Footer, ScrollProgress, Intro, BackToTop
-    sections/     Hero, Marquee, About, MissionVision, Focus, Impact, Videos, Programs,
-                  Scholarship, GetInvolved, Contact
-    ui/           Button, MagneticButton, RevealText, Counter, FlipCard, VideoCard, Modal,
-                  Toast, Field, Placeholder, SuccessCheck, OrganicDivider
+    layout/       Navbar (top bar + sticky nav + slide-down menu), Footer, BackToTop
+    sections/     Hero, StatementBand, About, MissionVision, Focus, Impact, Programs,
+                  CornerBanner, Videos, Scholarship, GetInvolved, Team, Testimonials,
+                  Contact
+    ui/           Button, Counter, VideoCard, Modal, Toast, Field, Placeholder,
+                  SuccessCheck
     Providers.tsx Lenis smooth scroll + MotionConfig
   content/site.ts Single content object
   lib/            animations, hooks, scroll, bus, forms, utils, validation
@@ -190,9 +209,12 @@ PLACEHOLDERS.md
 
 ## Notes / decisions
 
-- **GSAP** is installed but the signature Mission/Vision interaction uses the 3D flip cards
-  (the spec allowed flip cards *or* the pinned GSAP scene — they must not be combined).
-- **lottie-react** and **tsParticles** were not added because no Lottie file was supplied and
-  the hero particles are lightweight CSS/SVG/Framer elements, which keeps the bundle lean.
+- The v3 redesign rebuilt layout and motion in the existing Next.js/Tailwind codebase using
+  layout ideas only. No HTML, CSS, JS or images from the Charitize template were copied, so
+  no attribution credit is required.
+- Removed completely: intro curtain, marquee, scroll progress bar, particles, sunburst,
+  3D tilt, flip cards, magnetic buttons, parallax, scroll-scrubbed text, pinned sections,
+  confetti, glass blur, gradients and gold glow/pulse effects.
+- **GSAP** and **canvas-confetti** remain in `package.json` but are no longer imported.
 - `tsconfig.json` / `next-env.d.ts` were adjusted by Next.js on first build.
 - Scripts folder is for one-off asset generation; it is not part of the client bundle.

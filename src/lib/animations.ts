@@ -1,6 +1,6 @@
-import type { Transition, Variants } from "framer-motion";
+import type { Transition } from "framer-motion";
 
-/** Shared easing used across UI animations. */
+/** Shared easing for the single scroll-reveal system. */
 export const EASE = [0.22, 1, 0.36, 1] as const;
 
 export const easeTransition = (duration = 0.6, delay = 0): Transition => ({
@@ -9,24 +9,12 @@ export const easeTransition = (duration = 0.6, delay = 0): Transition => ({
   ease: EASE,
 });
 
-export const fadeUp: Variants = {
-  hidden: { opacity: 0, y: 28 },
-  show: { opacity: 1, y: 0, transition: easeTransition(0.7) },
-};
-
-export const fadeIn: Variants = {
-  hidden: { opacity: 0 },
-  show: { opacity: 1, transition: easeTransition(0.7) },
-};
-
-export const stagger = (staggerChildren = 0.08, delayChildren = 0): Variants => ({
-  hidden: {},
-  show: { transition: { staggerChildren, delayChildren } },
+/** Fade up 20px over ~0.6s, once. Stagger grid items by ~80ms. */
+export const reveal = (delay = 0) => ({
+  initial: { opacity: 0, y: 20 },
+  whileInView: { opacity: 1, y: 0 },
+  viewport: { once: true, amount: 0.2 } as const,
+  transition: { duration: 0.6, ease: EASE, delay },
 });
-
-export const scaleIn: Variants = {
-  hidden: { opacity: 0, scale: 0.96 },
-  show: { opacity: 1, scale: 1, transition: easeTransition(0.5) },
-};
 
 export const VIEWPORT_ONCE = { once: true, amount: 0.2 } as const;

@@ -3,12 +3,12 @@
 import { motion, useReducedMotion } from "framer-motion";
 import { EASE } from "@/lib/animations";
 
-/** Animated check-mark inside a circle, drawn on mount. */
+/** Simple check-mark inside a square, drawn on mount. */
 export function SuccessCheck({ className = "h-16 w-16" }: { className?: string }) {
   const reduced = useReducedMotion();
   return (
     <div
-      className={`mx-auto grid place-items-center rounded-full bg-forest/10 text-forest ${className}`}
+      className={`mx-auto grid place-items-center rounded-[2px] bg-green/10 text-green ${className}`}
       aria-hidden="true"
     >
       <svg viewBox="0 0 48 48" className="h-10 w-10" fill="none" stroke="currentColor" strokeWidth="3.2" strokeLinecap="round" strokeLinejoin="round">
