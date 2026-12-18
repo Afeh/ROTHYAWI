@@ -88,7 +88,7 @@ Keep the content from the original spec. Rebuild the layout like this:
 15. **Testimonials:** a plain fade carousel. **Placeholder only**; hide the section if no real testimonials are supplied.
 16. **Newsletter strip** (optional): single email field. Only include if the client wants it.
 17. **Contact:** form left, details right (existing behaviour).
-18. **Footer:** `--green-dark` with a faint photo background at low opacity, columns: About, Contact, Quick Links, Gallery (6 small photos, placeholders). Bottom bar with copyright and "A Stella Odebode Initiative project".
+18. **Footer:** `--green-dark` with a faint photo background at low opacity, columns: About, Contact, Quick Links, Gallery (6 small photos, placeholders). Bottom bar with copyright and "A ROTHYAWI initiative".
 
 ---
 

@@ -1,7 +1,7 @@
 # ROTHYAWI — Landing Page
 
 Single-page marketing site for **ROTHYAWI** (Reach Out to the Helpless Youth and Women Initiative),
-convened by The Stella Odebode Initiative.
+the non-governmental organisation working to empower youths and women in Nigeria.
 
 Built with **Next.js 16 (App Router) + TypeScript + Tailwind CSS v4**, with **Framer Motion**
 (one subtle scroll-reveal system only), **Lenis** smooth scrolling, **React Hook Form + Zod**,

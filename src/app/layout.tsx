@@ -32,7 +32,7 @@ export const metadata: Metadata = {
   applicationName: "ROTHYAWI",
   keywords: [
     "ROTHYAWI",
-    "Stella Odebode Initiative",
+    "Reach Out to the Helpless Youth and Women Initiative",
     "NGO Nigeria",
     "youth empowerment",
     "women empowerment",
@@ -100,7 +100,6 @@ const jsonLd = {
   slogan: "Empower. Support. Transform.",
   email: site.contact.email,
   telephone: site.contact.phone,
-  parentOrganization: { "@type": "Organization", name: site.convener },
   sameAs: [site.contact.instagramUrl, ...(site.contact.facebookUrl ? [site.contact.facebookUrl] : [])],
   address: {
     "@type": "PostalAddress",

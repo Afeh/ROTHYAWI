@@ -53,7 +53,6 @@ export interface ProgramCard {
 export const site = {
   name: "ROTHYAWI",
   fullName: "Reach Out to the Helpless Youth and Women Initiative",
-  convener: "The Stella Odebode Initiative",
   tagline: "…Empower, Support, Transform",
   description:
     "ROTHYAWI empowers helpless youths and women in Nigeria through education, skills acquisition, advocacy and economic empowerment. Empower, Support, Transform.",
@@ -105,7 +104,7 @@ export const site = {
     label: "About Us",
     heading: "Who we are",
     paragraphs: [
-      "The Stella Odebode Initiative, convener of the Reach Out to the Helpless Youth and Women Initiative, is a non-governmental organisation in Nigeria with a mission to provide a network resource centre that promotes youth programmes to engage in educational and vocational acquisition.",
+      "ROTHYAWI is a non-governmental organisation in Nigeria with a mission to provide a network resource centre that promotes youth programmes to engage in educational and vocational acquisition.",
       "The initiative also looks out for the family, as it aims to strengthen the family as a social institution. It also renders assistance to indigent but brilliant students by offering scholarships and awards.",
       "The Reach Out to the Helpless Youth and Women Initiative is born out of the desire to have a society that thrives on excellence.",
     ],
@@ -395,7 +394,7 @@ export const site = {
     contactTitle: "Contact",
     galleryTitle: "Gallery",
     gallerySlots: 6,
-    credit: "A Stella Odebode Initiative project",
+    credit: "A ROTHYAWI initiative",
   },
 
   forms: {

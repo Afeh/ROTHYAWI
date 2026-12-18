@@ -9,7 +9,6 @@
 | Item | Value |
 |---|---|
 | Organisation | **ROTHYAWI**: Reach Out to the Helpless Youth and Women Initiative |
-| Convened by | The Stella Odebode Initiative |
 | Type | Non-governmental organisation (NGO), Nigeria |
 | Tagline | *…Empower, Support, Transform* |
 | Email | rothyawi@gmail.com |
@@ -126,7 +125,7 @@ README.md
 - **Tertiary link:** `Become a volunteer`
 
 ### 5.2 About (derived from the supplied transcript; keep wording faithful)
-> The Stella Odebode Initiative, convener of the Reach Out to the Helpless Youth and Women Initiative, is a non-governmental organisation in Nigeria with a mission to provide a network resource centre that promotes youth programmes to engage in educational and vocational acquisition.
+> ROTHYAWI is a non-governmental organisation in Nigeria with a mission to provide a network resource centre that promotes youth programmes to engage in educational and vocational acquisition.
 >
 > The initiative also looks out for the family, as it aims to strengthen the family as a social institution. It also renders assistance to indigent but brilliant students by offering scholarships and awards.
 >
@@ -179,7 +178,7 @@ Headline: `Brilliant minds should never be stopped by lack of means.` Body: `ROT
 - Facebook: link to be supplied `[PLACEHOLDER]`
 - Address / phone / WhatsApp: `[PLACEHOLDER]`
 - Contact form (name, email, subject, message) with a success state
-- Footer: logo, tagline, quick links, socials, `© {year} ROTHYAWI. All rights reserved.`, `A Stella Odebode Initiative project`
+- Footer: logo, tagline, quick links, socials, `© {year} ROTHYAWI. All rights reserved.`, `A ROTHYAWI initiative`
 
 ---
 
